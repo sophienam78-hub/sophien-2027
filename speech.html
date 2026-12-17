@@ -55,6 +55,16 @@ footer small{display:block;font-size:1rem;font-weight:700;margin-top:8px}
 .tel{background:var(--navy);color:#fff;text-decoration:none;border-radius:18px;padding:18px 26px;text-align:center;font-weight:900;font-size:1.6rem}
 .tel:hover{background:var(--deep);color:#fff}
 .tel span{display:block;font-size:.95rem;color:var(--gold);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.slots{border:0;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.slot{position:relative;cursor:pointer}
+.slot input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.slot span{display:block;border:3px solid #C9D4E8;border-radius:18px;padding:22px 24px;font-size:1.5rem;font-weight:900;line-height:1.4;background:#fff}
+.slot span b{display:block;font-size:1rem;color:#7A5200}
+.slot span small{display:block;font-size:1rem;font-weight:500;color:var(--ink)}
+.slot input:checked+span{border-color:var(--navy);background:var(--cream)}
+.slot input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
+.picked{font-weight:700;margin:18px 0 0}
 </style></head>
 <body>
 <div class="wrap"><header><img src="speech-logo.png" alt="소피앤영어학원 로고"><span class="pill">2027 겨울방학 특강</span></header></div>
@@ -64,7 +74,7 @@ footer small{display:block;font-size:1rem;font-weight:700;margin-top:8px}
 <h1>단어 100개 외운 아이보다,<br><em>무대에서 1분 말해 본 아이</em>가 달라집니다.</h1>
 <p class="lead">어머님, 우리 아이가 많은 사람 앞에서 영어로 끝까지 말하는 모습, 보신 적 있으신가요? 어른도 어려운 그 일을 이번 겨울, 소피앤 아이들이 해냅니다.</p>
 <div class="proof"><b>대상 7명</b><span>2026 KESEL 영어말하기대회 수상<small>소피앤영어학원 1관(장기점) 기준 · 다음 무대는 고려대입니다</small></span></div>
-<a class="cta" href="tel:01042510927">출전반 상담 신청하기</a>
+<a class="cta" href="#apply">타임 선택하고 신청하기</a>
 </div></div>
 
 <div class="wrap">
@@ -95,23 +105,34 @@ footer small{display:block;font-size:1rem;font-weight:700;margin-top:8px}
 </section>
 
 <section>
-<h2>원장 코칭으로 완성하는 4주</h2>
+<h2>원장 코칭으로 완성하는 3주 · 9회</h2>
 <p class="sub">대본 한 줄부터 무대 위 마지막 인사까지, 한 명 한 명 직접 코칭합니다.</p>
 <div class="grid">
-<div class="wk"><i>WEEK 1</i><h3>이해 · 소리</h3><p>원고 뜻을 이해하고 정확한 소리를 익힙니다.</p></div>
-<div class="wk"><i>WEEK 2</i><h3>정밀 발화</h3><p>발음·강세·억양을 하나하나 바로잡습니다.</p></div>
-<div class="wk"><i>WEEK 3</i><h3>암기 · 유창성</h3><p>막힘 없이 끝까지 말하도록 반복합니다.</p></div>
-<div class="wk"><i>WEEK 4</i><h3>표현 · 완성</h3><p>시선·표정·제스처까지 무대를 완성합니다.</p></div>
+<div class="wk"><i>WEEK 1 · 1~3회</i><h3>이해 · 소리</h3><p>원고 뜻을 이해하고 정확한 소리를 익힙니다.</p></div>
+<div class="wk"><i>WEEK 2 · 4~6회</i><h3>정밀 발화 · 암기</h3><p>발음·강세·억양을 바로잡고 끝까지 외웁니다.</p></div>
+<div class="wk"><i>WEEK 3 · 7~9회</i><h3>표현 · 리허설</h3><p>시선·표정·제스처까지 실전처럼 완성합니다.</p></div>
 </div>
 </section>
 
 <section>
 <h2>특강 안내</h2>
 <div class="info" style="margin-top:18px">
-<dl><dt>기간</dt><dd>2027. 1. 4(월) 개강 · 4주</dd><dt>시간</dt><dd>월·수·금 오후 1:00 ~ 2:00</dd><dt>출전 대회</dt><dd>고려대 KUT 전국 영어평가시험 (영어말하기 부문)</dd><dt>신청</dt><dd>전화·문자 상담 후 등록</dd></dl>
+<dl><dt>기간</dt><dd>2027. 1. 4(월) ~ 1. 22(금) · 3주</dd><dt>수업</dt><dd>월·수·금 · 총 9회 · 60분</dd><dt>시간</dt><dd>1~3학년 11:00~12:00 / 4~6학년 12:00~1:00 · 타임별 정원 6명</dd><dt>출전 대회</dt><dd>고려대 KUT 전국 영어평가시험 (영어말하기 부문)</dd></dl>
 <div class="price"><span>특강비</span><b>100,000원</b><small>대회 응시료 별도</small></div>
 </div>
 <p class="note">※ 대회 일정과 응시료는 주최 측 공식 공지에 따라 개별 안내드립니다. 수상을 약속드리지는 않습니다. 대신 무대에 서기까지 아이가 성장하는 과정을 끝까지 책임지고 지도합니다.</p>
+</section>
+
+<section id="apply">
+<h2>타임을 골라 신청하세요</h2>
+<p class="sub">학년에 맞는 타임을 선택하고 버튼을 누르면, 선택한 타임이 적힌 신청 문자가 열립니다. 타임별 6명 소수 정원입니다.</p>
+<fieldset class="slots"><legend class="sr">수업 타임 선택</legend>
+<label class="slot"><input type="radio" name="slot" value="A타임 · 초등 1~3학년 (월·수·금 오전 11:00~12:00)" checked><span><b>A타임 · 초등 1~3학년</b>오전 11:00 ~ 12:00<small>월 · 수 · 금 · 정원 6명</small></span></label>
+<label class="slot"><input type="radio" name="slot" value="B타임 · 초등 4~6학년 (월·수·금 낮 12:00~1:00)"><span><b>B타임 · 초등 4~6학년</b>낮 12:00 ~ 1:00<small>월 · 수 · 금 · 정원 6명</small></span></label>
+</fieldset>
+<p class="picked" id="picked" aria-live="polite"></p>
+<a class="cta" id="smsBtn" href="sms:01042510927" style="margin-top:8px;background:var(--navy);color:#fff">선택한 타임으로 문자 신청하기</a>
+<p class="note">문자가 열리지 않는 기기에서는 010-4251-0927로 “말하기대회 특강 / 타임 / 학생 이름·학년”을 보내 주세요.</p>
 </section>
 </div>
 
@@ -119,4 +140,10 @@ footer small{display:block;font-size:1rem;font-weight:700;margin-top:8px}
 <p>어른도 어려운 1분의 스피치,<br>이번 겨울 우리 아이가 해냅니다.<small>엄마와 같은 마음으로 · 소피앤에듀 대표원장 남임경</small></p>
 <a class="tel" href="tel:01042510927"><span>신청 · 상담 문의</span>010-4251-0927</a>
 </div></footer>
+<script>
+(function(){var r=document.querySelectorAll('input[name=slot]'),b=document.getElementById('smsBtn'),p=document.getElementById('picked');
+function u(){var v=document.querySelector('input[name=slot]:checked').value;p.textContent='선택: '+v;
+b.href='sms:01042510927?&body='+encodeURIComponent('[소피앤 말하기대회 겨울특강 신청]\n희망 타임: '+v+'\n학생 이름/학년: ');}
+for(var i=0;i<r.length;i++)r[i].addEventListener('change',u);u();})();
+</script>
 </body></html>
