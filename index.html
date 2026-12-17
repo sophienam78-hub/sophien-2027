@@ -411,3 +411,6 @@ c.addEventListener('click',()=>show(k));c.addEventListener('keydown',e=>{if(e.ke
 });
 })();
 </script>
+<style>.sp-kpi .num{display:inline-block}.sp-kpi .ck{display:inline-block;margin-left:8px;vertical-align:middle;font-size:13px;font-weight:800;color:#d93025;border:1.5px solid #d93025;border-radius:999px;padding:2px 9px;background:#fff5f4}.sp-kpi .more{color:#d93025;font-weight:700}</style>
+<script>document.querySelectorAll('#kpis .sp-kpi').forEach(c=>{const n=c.querySelector('.num');if(n&&!c.querySelector('.ck')){const s=document.createElement('span');s.className='ck';s.textContent='👆 클릭';n.after(s)}const m=c.querySelector('.more');if(m)m.textContent='클릭하면 일정이 펼쳐져요 ▾'});</script>
+<style>@keyframes ckp{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}.sp-kpi .ck{animation:ckp 1.3s ease-in-out infinite}.sp-kpi:hover .ck{animation:none;background:#d93025;color:#fff}</style>
