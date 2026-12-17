@@ -287,3 +287,81 @@ cats.forEach((c, i) => { const it = lg.append('span'); it.append('span').style('
 });
 </script>
 </div></body></html>
+<style>
+.sp-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.sp-cal .dh{font-size:12px;text-align:center;color:var(--mute);padding:4px 0;font-weight:600}
+.sp-cal .dh.sun{color:#d93025}.sp-cal .dh.sat{color:#2b5bb8}
+.sp-cal .d{min-height:92px;border:1px solid var(--line);border-radius:8px;padding:5px 6px;background:#fff;font-size:12px;line-height:1.35;overflow:hidden}
+.sp-cal .d.e{background:transparent;border-color:transparent}
+.sp-cal .d.today{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.sp-cal .d .n{font-weight:700;color:var(--navy);font-size:13px;display:block;margin-bottom:3px}
+.sp-cal .d.sun .n,.sp-cal .d.hol .n{color:#d93025}.sp-cal .d.sat .n{color:#2b5bb8}
+.sp-cal .d .it{display:block;margin-top:2px;padding:2px 4px;border-radius:4px;background:#f6f1e3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-cal .d .it.x{background:#fdecea;color:#d93025;font-weight:700}
+.sp-cal .d .it.h{background:transparent;color:#d93025;padding:0 2px}
+.sp-calbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sp-calbar button{border:1px solid var(--line);background:#fff;border-radius:999px;width:38px;height:38px;font-size:16px;cursor:pointer;color:var(--navy)}
+.sp-calbar b{font-family:'Noto Serif KR',serif;font-size:22px;color:var(--navy);min-width:130px;text-align:center}
+.sp-dlist{margin-top:16px;display:grid;gap:6px}
+.sp-dlist div{display:flex;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.sp-dlist div span:first-child{min-width:74px;font-weight:700;color:var(--gold);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.sp-cal .d{min-height:64px;font-size:10px;padding:3px}.sp-cal .d .it{padding:1px 2px}}
+</style>
+<script>
+(function(){
+const mk=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const sec=document.createElement('section');sec.id='dates';sec.className='sp-card';
+sec.innerHTML='<p class="sp-eyebrow">04 · BY DATE</p><h2>날짜별 일정</h2><p class="sp-sub" style="margin:-4px 0 12px">연간플랜에 날짜를 적어 둔 일정을 달력에 펼쳤어요. 시험은 빨간색, 공휴일은 빨간 날짜예요.</p><div class="sp-calbar"><button type="button" id="calPrev" aria-label="이전 달">‹</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="다음 달">›</button></div><div class="sp-cal" data-draw="cal"></div><div class="sp-dlist" data-draw="calList"></div>';
+const anchor=document.getElementById('bycat');anchor.parentNode.insertBefore(sec,anchor);
+document.querySelectorAll('#bycat .sp-eyebrow').forEach(e=>e.textContent='05 · BY DEPARTMENT');
+document.querySelectorAll('#workload .sp-eyebrow').forEach(e=>e.textContent='06 · WORKLOAD');
+const EXR=/중간고사|기말고사|중간 \d|기말 \d|중\d 기말|기말 \d|모의고사|시험|넬트|진단검사|듣기평가/;
+function dated(plan){
+const out=[];
+plan.forEach(r=>{
+if(r.cat==='이달의 테마')return;
+const hol=r.cat==='공휴일·휴업';
+String(r.text).split('\n').forEach(raw=>{
+const line=raw.replace(/^[\s-]+/,'').trim();if(!line)return;
+const re=/(\d{1,2})\/(\d{1,2})(?:\([^)]*\))?(?:\s*~\s*(?:2028\s*)?(?:(\d{1,2})\/)?(\d{1,2}))?/g;let m;
+while((m=re.exec(line))){
+const pre=line.slice(Math.max(0,m.index-5),m.index);if(/2028\s*$/.test(pre))continue;
+const mo=+m[1],d=+m[2];if(mo<1||mo>12||d<1||d>31)continue;
+out.push({mo,d,text:line,hol,exam:!hol&&EXR.test(line),cat:r.cat});
+if(hol&&m[4]&&!m[3]){for(let k=d+1;k<=+m[4]&&k<=31;k++)out.push({mo,d:k,text:line,hol,exam:false,cat:r.cat})}
+}
+});
+});
+const seen=new Set();return out.filter(x=>{const k=x.mo+'/'+x.d+'|'+x.text;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>a.mo-b.mo||a.d-b.d);
+}
+window.sp.calMonth=window.sp.month;
+const short=t=>t.replace(/🔴|🏫|🎬|🎤|📘/g,'').replace(/\d{1,2}\/\d{1,2}(\([^)]*\))?(\s*~\s*(\d{1,2}\/)?\d{1,2}(\([^)]*\))?)?[·,]?\s*/g,'').replace(/\(\s*\)/g,'').replace(/^[\s·,:]+/,'').trim()||t;
+dash.draw('cal',el=>{
+const d=dash.data('plan');el.replaceChildren();const M=window.sp.calMonth;
+const t=document.getElementById('calTitle');if(t)t.textContent='2027년 '+M+'월';
+if(d.status!=='ok'){el.textContent='불러오는 중…';return}
+const items=dated(d.data).filter(x=>x.mo===M);
+['일','월','화','수','목','금','토'].forEach((w,i)=>el.append(mk('div','dh'+(i===0?' sun':i===6?' sat':''),w)));
+const first=new Date(2027,M-1,1).getDay(),days=new Date(2027,M,0).getDate();
+for(let i=0;i<first;i++)el.append(mk('div','d e'));
+const now=new Date();
+for(let day=1;day<=days;day++){
+const dow=(first+day-1)%7,its=items.filter(x=>x.d===day),isHol=its.some(x=>x.hol);
+const c=mk('div','d'+(dow===0?' sun':dow===6?' sat':'')+(isHol?' hol':'')+(now.getFullYear()===2027&&now.getMonth()+1===M&&now.getDate()===day?' today':''));
+c.append(mk('span','n',day));
+its.forEach(x=>{const s=mk('span','it'+(x.hol?' h':x.exam?' x':''),x.hol?short(x.text).split(/[,·]/)[0]:short(x.text));s.title=x.text;c.append(s)});
+el.append(c);
+}
+});
+dash.draw('calList',el=>{
+const d=dash.data('plan');el.replaceChildren();if(d.status!=='ok')return;
+const items=dated(d.data).filter(x=>x.mo===window.sp.calMonth);
+if(!items.length){el.append(mk('p','sp-sub','이달에는 날짜를 적은 일정이 없어요.'));return}
+items.forEach(x=>{const r=mk('div');r.append(mk('span',null,x.mo+'/'+x.d));r.append(mk('span',x.exam||x.hol?'sp-exam':null,x.text));el.append(r)});
+});
+const go=k=>{window.sp.calMonth=((window.sp.calMonth-1+k+12)%12)+1;dash.draw('cal');dash.draw('calList')};
+document.getElementById('calPrev').onclick=()=>go(-1);
+document.getElementById('calNext').onclick=()=>go(1);
+if(typeof pickMonth==='function'){const _pm=pickMonth;pickMonth=function(m,s){window.sp.calMonth=m;_pm(m,s);dash.draw('cal');dash.draw('calList')}}
+})();
+</script>
