@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 소피앤에듀 연간플랜</title>
+<meta name="description" content="소피앤에듀 2027 연간플랜 — 학원전자 연간플랜 챌린지">
+<meta property="og:title" content="2027 소피앤에듀 연간플랜"><meta property="og:description" content="학원전자 연간플랜 챌린지 · 열두 달을 한눈에"><meta property="og:type" content="website"><meta property="og:image" content="/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#16294f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d9a92e'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' font-family='serif' font-weight='900' fill='%2316294f'%3ES%3C/text%3E%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@500;700;900&display=swap');
+.sp{--navy:#0f1f3d;--navy2:#16294f;--gold:#b8871a;--gold2:#d9a92e;--gold3:#f3dfa6;--ivory:#fbf8f1;--line:#e8dfc9;--ink:#1d2536;--mute:#6b7280;
+display:flex;flex-direction:column;gap:28px;font-family:'IBM Plex Sans KR',sans-serif;color:var(--ink);background:var(--ivory);padding:0 0 40px;border-radius:18px}
+.sp h1,.sp .serif{font-family:'Noto Serif KR',serif}
+.sp-hero{position:relative;overflow:hidden;border-radius:18px;padding:38px 40px 34px;color:#fff;
+background:radial-gradient(1200px 400px at 90% -20%,rgba(217,169,46,.28),transparent 60%),linear-gradient(135deg,#0b1730 0%,#16294f 55%,#1e3566 100%);box-shadow:0 18px 40px rgba(15,31,61,.28)}
+.sp-hero:after{content:'';position:absolute;inset:10px;border:1px solid rgba(217,169,46,.35);border-radius:12px;pointer-events:none}
+.sp-brand{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sp-mono{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:'Noto Serif KR',serif;font-weight:900;font-size:24px;color:#0f1f3d;background:linear-gradient(135deg,#f6d77a,#b8871a);box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 0 6px rgba(217,169,46,.35)}
+.sp-bn{letter-spacing:.32em;font-size:12px;color:var(--gold3);font-weight:600}
+.sp-bn b{display:block;letter-spacing:.08em;font-size:15px;color:#fff;font-weight:600;margin-top:3px}
+.sp h1{font-weight:900;font-size:44px;line-height:1.15;margin:0;letter-spacing:-.01em}
+.sp h1 em{font-style:normal;background:linear-gradient(90deg,#f6d77a,#d9a92e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp-hsub{margin:12px 0 0;color:#cfd7e6;font-size:15px;line-height:1.7}
+.sp-hrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.sp .sp-dash{display:inline-block;text-decoration:none;font-weight:800;font-size:15px;padding:11px 22px;border-radius:999px;color:#0f1f3d;background:linear-gradient(135deg,#ffe08a,#d9a92e);box-shadow:0 0 0 3px rgba(217,169,46,.35),0 6px 18px rgba(217,169,46,.5);animation:spglow 2.6s ease-in-out infinite}
+@keyframes spglow{50%{box-shadow:0 0 0 6px rgba(217,169,46,.18),0 6px 26px rgba(217,169,46,.7)}}
+.sp-pill{border:1px solid rgba(217,169,46,.5);color:var(--gold3);border-radius:999px;padding:9px 16px;font-size:14px}
+.sp-pill b{color:#fff;font-family:'IBM Plex Mono',monospace}
+.sp section{padding:0 6px}
+.sp-eyebrow{font-size:12px;letter-spacing:.28em;color:var(--gold);font-weight:700;margin:0 0 6px}
+.sp h2{margin:0 0 14px;font-family:'Noto Serif KR',serif;font-size:24px;font-weight:700;color:var(--navy)}
+.sp h2:after{content:'';display:block;width:42px;height:2px;margin-top:10px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sp-sub{color:var(--mute);margin:6px 0 0;font-size:15px;line-height:1.6}
+.sp-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 2px 0 rgba(184,135,26,.06),0 10px 26px rgba(15,31,61,.06)}
+section.sp-card{padding:28px}
+.sp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.sp-kpi{position:relative;overflow:hidden}
+.sp-kpi:before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2),transparent)}
+.sp-kpi .lab{color:var(--mute);font-size:14px;font-weight:500}
+.sp-kpi .num{font-family:'Noto Serif KR',serif;font-weight:900;font-size:42px;line-height:1.1;margin:8px 0 4px;color:var(--navy);font-variant-numeric:tabular-nums}
+.sp-kpi .note{color:var(--gold);font-size:13px}
+.sp-year{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.sp-m{cursor:pointer;display:flex;flex-direction:column;gap:9px;text-align:left;font:inherit;color:inherit;transition:transform .18s,box-shadow .18s,border-color .18s}
+.sp-m:hover{transform:translateY(-3px);border-color:var(--gold2);box-shadow:0 14px 30px rgba(15,31,61,.12)}
+.sp-m.on{background:linear-gradient(160deg,#16294f,#0f1f3d);color:#fff;border-color:var(--gold)}
+.sp-m.on .th{color:#fff}.sp-m.on ul{color:#dfe5f0}.sp-m.on .hd{color:#ffb4a8}
+.sp-m .mn{font-family:'Noto Serif KR',serif;font-weight:900;font-size:30px;line-height:1;color:var(--gold)}
+.sp-m .mn small{font-size:12px;letter-spacing:.2em;margin-left:6px;opacity:.7}
+.sp-m .th{font-weight:600;font-size:15px;line-height:1.5;white-space:pre-line;color:var(--navy)}
+.sp-m .hd{font-size:13px;color:#c0392b;line-height:1.5}
+.sp-m ul{margin:0;padding-left:16px;font-size:14px;line-height:1.6}
+.sp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.sp-chips button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;min-height:40px;font:inherit;font-size:15px;cursor:pointer;transition:all .15s}
+.sp-chips button:hover{border-color:var(--gold2)}
+.sp-chips button.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold2)}
+.sp-tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.sp-tl .c,.sp-det .c{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--ivory)}
+.sp-tl .c b{display:block;margin-bottom:8px;font-size:16px;color:var(--gold);font-family:'Noto Serif KR',serif}
+.sp-tl ul,.sp-det ul{margin:0;padding-left:18px;font-size:15px;line-height:1.65}
+.sp-dhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:10px}
+.sp-dhead .big{font-family:'Noto Serif KR',serif;font-weight:900;font-size:34px;color:var(--navy)}
+.sp-dtheme{font-size:19px;line-height:1.5;white-space:pre-line;margin:0 0 6px;color:var(--gold);font-weight:600}
+.sp-dhol{color:#c0392b;font-size:14px;white-space:pre-line;margin:0 0 16px}
+.sp-det{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sp-det h3{margin:0 0 8px;font-size:14px;letter-spacing:.08em;color:var(--navy);font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sp-chart{position:relative;min-height:260px}
+.sp-tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap}
+.sp-chart text{fill:var(--mute);font-size:12px}
+.sp .sp-exam{color:#d93025;font-weight:700}
+.sp-foot{text-align:center;color:var(--gold);letter-spacing:.3em;font-size:12px;margin-top:6px}
+@media (max-width:640px){.sp-hero{padding:28px 22px}.sp h1{font-size:32px}}
+@media print{.sp-chips{display:none}.sp .sp-dash{animation:none}}
+</style>
+<style>body{margin:0;background:#f3efe4}.page{max-width:1200px;margin:0 auto;padding:24px 16px}.sp-src{font-size:12px;color:#b8871a;letter-spacing:.05em}</style>
+</head><body><div class="page">
+<script>
+const SHEET_ID='1GzvcWDDx95Mq2BAb6sYppXNJhr5kXv9kSRL3-bCKiAM', SHEET_TAB='2027 학원 연간일정 (강의용)', RANGE='A4:N40';
+const HIDE_ROWS=['HR'];
+(function(){
+const L={},C={},D={},S={};
+const st=n=>S[n]||{status:'loading'};
+function run(n){const f=D[n];document.querySelectorAll('[data-draw="'+n+'"]').forEach(el=>{try{f(el)}catch(e){console.error(n,e)}})}
+function recalc(){Object.keys(C).forEach(n=>{const c=C[n];const ins=c.inputs.map(st);
+if(ins.some(x=>x.status==='error'))S[n]={status:'error'};else if(ins.every(x=>x.status==='ok'))S[n]={status:'ok',data:c.fn(...ins.map(x=>x.data))};});
+Object.keys(D).forEach(run);}
+window.dash={
+colors:['#16294f','#b8871a','#3d5a8a','#d9a92e'],
+loader(n,o){L[n]=o},calc(n,o){C[n]=o},
+data:st,
+draw(n,f){if(f){D[n]=f;run(n)}else if(D[n])run(n)}
+};
+function apply(values,live){
+values=values.filter(r=>!HIDE_ROWS.includes(String(r[0]||'').trim()));
+try{const r=L.plan.fn({answer:{values}});S.plan={status:'ok',data:r.rows}}catch(e){S.plan={status:'error'}}
+recalc();const b=document.getElementById('src');if(b)b.textContent=live?'● 구글시트 실시간 연결':'○ 저장된 사본 표시 중';
+}
+window.addEventListener('DOMContentLoaded',()=>{
+window.__gv=j=>{try{const rows=j.table.rows.map(r=>(r.c||[]).map(c=>c&&c.v!=null?String(c.v):''));while(rows.length&&!rows[0].some(Boolean))rows.shift();apply(rows,true)}catch(e){S.plan={status:'error'};recalc()}};
+const s=document.createElement('script');s.onerror=()=>{S.plan={status:'error'};recalc()};
+s.src='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?headers=0&sheet='+encodeURIComponent(SHEET_TAB)+'&range='+RANGE+'&tqx=responseHandler:__gv';
+document.head.appendChild(s);
+});
+})();
+</script>
+<div class="sp">
+<header class="sp-hero">
+<div class="sp-brand"><div class="sp-mono">S</div><div class="sp-bn">SOPHIEN EDU<b>소피앤에듀 · 2027 ANNUAL PLAN</b></div></div>
+<h1 id="title"><em>2027</em> 소피앤에듀 연간플랜</h1>
+<p class="sp-hsub">1관 소피앤영어학원 장기점 · 2관 소피앤영어수학학원 본리점<br>학원전자 연간플랜 챌린지 · 구글시트와 연결되어 시트를 고치면 여기도 바로 바뀝니다.</p>
+<div class="sp-hrow">
+<a class="sp-dash" href="#year">★ 1년 한눈에 보기</a>
+<span class="sp-pill sp-src" id="src">…</span><span class="sp-pill" id="dday">2027년까지 <b>D-?</b></span>
+</div>
+</header>
+<section id="kpis">
+<p class="sp-eyebrow">01 · NUMBERS</p><h2>2027 한 해 숫자</h2>
+<div class="sp-kpis">
+<div class="sp-card sp-kpi"><div class="lab">설명회·간담회</div><div class="num" data-draw="k_seminar">—</div><div class="note">설명회 칸 항목</div></div>
+<div class="sp-card sp-kpi"><div class="lab">🎬 인강 촬영일</div><div class="num" data-draw="k_film">—</div><div class="note">둘째·넷째 일요일 3시간</div></div>
+<div class="sp-card sp-kpi"><div class="lab">🎤 영어말하기대회</div><div class="num" data-draw="k_talk">—</div><div class="note">학원 대회 횟수</div></div>
+<div class="sp-card sp-kpi"><div class="lab">방학특강</div><div class="num" data-draw="k_camp">—</div><div class="note">겨울·여름(중등·초등)</div></div>
+<div class="sp-card sp-kpi"><div class="lab">이벤트 수업</div><div class="num" data-draw="k_event">—</div><div class="note">어린이날·할로윈·크리스마스</div></div>
+<div class="sp-card sp-kpi"><div class="lab">월말평가</div><div class="num" data-draw="k_test">—</div><div class="note">실시하는 달 수</div></div>
+</div>
+</section>
+<section id="year">
+<p class="sp-eyebrow">02 · THE YEAR</p><h2>1년 한눈에</h2>
+<p class="sp-sub" style="margin:-4px 0 12px">달 카드를 누르면 아래에 그 달 상세가 열립니다.</p>
+<div class="sp-year" data-draw="year"></div>
+</section>
+<section id="detail" class="sp-card">
+<p class="sp-eyebrow">03 · MONTH DETAIL</p><div class="sp-dhead"><span class="big" data-draw="dname">—</span><span class="sp-sub" style="margin:0">이달 상세</span></div>
+<p class="sp-dtheme" data-draw="dtheme">—</p>
+<p class="sp-dhol" data-draw="dhol">—</p>
+<div class="sp-det" data-draw="det"></div>
+</section>
+<section id="bycat" class="sp-card">
+<p class="sp-eyebrow">04 · BY DEPARTMENT</p><h2>분야별 12개월 흐름</h2>
+<div class="sp-chips" id="chips">
+<button data-c="주요일정 (학원)" class="on">주요일정</button><button data-c="설명회">설명회</button><button data-c="운영목표">운영목표</button><button data-c="회의">회의·촬영</button><button data-c="교수부">교수부</button><button data-c="마케팅">마케팅</button><button data-c="학생관리 (상담)">학생관리</button><button data-c="행정">행정</button><button data-c="관리">관리</button>
+</div>
+<div class="sp-tl" data-draw="tl"></div>
+</section>
+<section id="workload" class="sp-card">
+<p class="sp-eyebrow">05 · WORKLOAD</p><h2>달마다 할 일 수</h2>
+<p class="sp-sub" style="margin:-4px 0 8px">분야별 항목 수를 쌓았습니다. 바쁜 달을 미리 확인하세요. 막대를 누르면 그 달 상세로 갑니다.</p>
+<div class="sp-chart" data-draw="bars"></div>
+</section>
+<p class="sp-foot">SOPHIEN EDU · PREMIUM ENGLISH &amp; MATH</p>
+</div>
+<script>
+dash.loader('plan', {
+fn: ({answer}) => {
+const a = answer && answer.content ? answer.content : answer;
+const values = a && (a.values || (a.valueRange && a.valueRange.values));
+if (!Array.isArray(values)) throw new Error('no values');
+const rows = []; let last = '';
+values.forEach((r, i) => {
+if (i === 0) return;
+const label = String(r[0] || '').replace(/\n/g, ' ').trim();
+const cells = r.slice(2, 14);
+if (!cells.some(c => String(c || '').trim())) return;
+let cat = label;
+if (!cat) cat = last === '이달의 테마' ? '공휴일·휴업' : last + ' (추가)'; else last = label;
+cells.forEach((c, j) => { const text = String(c || '').trim(); if (text && text !== '-') rows.push({cat, month: j + 1, text}); });
+});
+return {columns: ['cat', 'month', 'text'], rows};
+}
+});
+dash.calc('kpi', {
+inputs: ['plan'],
+fn: (plan) => {
+const lines = (cat) => plan.filter(r => r.cat === cat).flatMap(r => String(r.text).split('\n').map(s => s.replace(/^[\s-]+/, '').trim()).filter(Boolean).map(s => ({m: r.month, s})));
+const main = lines('주요일정 (학원)');
+let film = 0;
+lines('회의').forEach(({s}) => { const m = s.match(/🎬\s*([\d\/·]+)/); if (m) film += m[1].split('·').filter(Boolean).length; });
+return [
+{key: 'seminar', value: lines('설명회').length},
+{key: 'film', value: film},
+{key: 'talk', value: main.filter(x => x.s.includes('말하기대회')).length},
+{key: 'camp', value: main.filter(x => /특강[^:]*:\s*\d/.test(x.s)).length},
+{key: 'event', value: main.filter(x => x.s.includes('이벤트 수업')).length},
+{key: 'test', value: new Set(main.filter(x => x.s.includes('월말평가')).map(x => x.m)).size}
+];
+}
+});
+dash.calc('counts', {
+inputs: ['plan'],
+fn: (plan) => plan.filter(r => r.cat !== '이달의 테마' && r.cat !== '공휴일·휴업').map(r => ({month: r.month, cat: r.cat, items: String(r.text).split('\n').filter(s => s.replace(/^[\s-]+/, '').trim()).length}))
+});
+window.sp = {month: new Date().getFullYear() === 2027 ? new Date().getMonth() + 1 : 1, cat: '주요일정 (학원)'};
+</script>
+<script>
+const SKIP = ['이달의 테마', '공휴일·휴업'];
+const PAL = ['#16294f','#b8871a','#3d5a8a','#d9a92e','#7a8fb5','#8c6a1c','#2b3f6b','#e8c766','#a9b7d0','#5c4a1e'];
+(function(){const el=document.querySelector('#dday b');if(!el)return;const n=Math.ceil((new Date('2027-01-01T00:00:00+09:00')-new Date())/864e5);el.textContent=n>0?'D-'+n:'진행 중';if(n<=0)el.parentNode.firstChild.textContent='2027년 ';})();
+const NAMES = {'주요일정 (학원)': '주요일정', '학생관리 (상담)': '학생관리', '회의': '회의·촬영'};
+const clean = s => String(s).split('\n').map(x => x.replace(/^[\s-]+/, '').trim()).filter(Boolean);
+const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const EXAM = /중간고사|기말고사|중간 \d|기말 \d|중\d 기말|중학교 (중간|기말)|모의고사 [①②③④]|시험 \d|넬트|진단검사|듣기평가/;
+const listOf = (arr) => { const ul = mk('ul'); arr.forEach(t => ul.append(mk('li', EXAM.test(t) ? 'sp-exam' : null, t))); return ul; };
+function pickMonth(m, scroll) {
+window.sp.month = m;
+['year', 'dname', 'dtheme', 'dhol', 'det'].forEach(n => dash.draw(n));
+if (scroll) { const d = document.getElementById('detail'); if (d) d.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+}
+document.querySelectorAll('#chips button').forEach(b => b.addEventListener('click', () => {
+window.sp.cat = b.dataset.c;
+document.querySelectorAll('#chips button').forEach(x => x.classList.toggle('on', x === b));
+dash.draw('tl');
+}));
+['seminar', 'film', 'talk', 'camp', 'event', 'test'].forEach(k => {
+dash.draw('k_' + k, el => {
+const d = dash.data('kpi');
+const r = d.status === 'ok' && d.data.find(x => x.key === k);
+el.textContent = r ? r.value + (k === 'test' ? '개월' : k === 'film' ? '일' : '회') : '—';
+});
+});
+dash.draw('year', el => {
+const d = dash.data('plan');
+el.replaceChildren();
+if (d.status === 'error') { el.append(mk('p', null, '연간플랜 시트를 불러오지 못했어요.')); return; }
+if (d.status !== 'ok') { el.textContent = '불러오는 중…'; return; }
+for (let m = 1; m <= 12; m++) {
+const get = c => d.data.find(r => r.cat === c && r.month === m);
+const card = mk('button', 'sp-card sp-m' + (m === window.sp.month ? ' on' : ''));
+card.type = 'button';
+{const mn=mk('div','mn',m+'월');mn.append(mk('small',null,['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][m-1]));card.append(mn);}
+const th = get('이달의 테마'); if (th) card.append(mk('div', 'th', th.text));
+const hol = get('공휴일·휴업'); if (hol) card.append(mk('div', 'hd', clean(hol.text).join(' / ')));
+const main = get('주요일정 (학원)');
+if (main) card.append(listOf(clean(main.text).filter(t => t !== '월말평가').slice(0, 4)));
+card.addEventListener('click', () => pickMonth(m, true));
+el.append(card);
+}
+});
+dash.draw('dname', el => { el.textContent = '2027년 ' + window.sp.month + '월'; });
+dash.draw('dtheme', el => {
+const d = dash.data('plan'); if (d.status !== 'ok') { el.textContent = '—'; return; }
+const r = d.data.find(x => x.cat === '이달의 테마' && x.month === window.sp.month);
+el.textContent = r ? clean(r.text).join(' · ') : '—';
+});
+dash.draw('dhol', el => {
+const d = dash.data('plan'); if (d.status !== 'ok') { el.textContent = '—'; return; }
+const r = d.data.find(x => x.cat === '공휴일·휴업' && x.month === window.sp.month);
+el.textContent = r ? r.text : '이달은 공휴일이 없어요';
+});
+dash.draw('det', el => {
+const d = dash.data('plan'); el.replaceChildren();
+if (d.status !== 'ok') { el.textContent = '—'; return; }
+d.data.filter(r => r.month === window.sp.month && !SKIP.includes(r.cat)).forEach(r => {
+const c = mk('div', 'c'); c.append(mk('h3', null, NAMES[r.cat] || r.cat));
+c.append(listOf(clean(r.text))); el.append(c);
+});
+});
+dash.draw('tl', el => {
+const d = dash.data('plan'); el.replaceChildren();
+if (d.status !== 'ok') { el.textContent = '—'; return; }
+for (let m = 1; m <= 12; m++) {
+const r = d.data.find(x => x.cat === window.sp.cat && x.month === m);
+const c = mk('div', 'c'); c.append(mk('b', null, m + '월'));
+if (r) c.append(listOf(clean(r.text))); else c.append(mk('span', 'sp-sub', '-'));
+el.append(c);
+}
+});
+dash.draw('bars', el => {
+const d = dash.data('counts'); el.replaceChildren();
+if (d.status !== 'ok' || !d.data.length || !window.d3) { el.textContent = '—'; return; }
+const cats = [...new Set(d.data.map(r => r.cat))];
+const months = d3.range(1, 13);
+const table = months.map(m => { const o = {month: m}; cats.forEach(c => { o[c] = d3.sum(d.data.filter(r => r.month === m && r.cat === c), r => r.items); }); return o; });
+const W = el.clientWidth || 600, H = 260, M = {t: 10, r: 10, b: 28, l: 32};
+const x = d3.scaleBand().domain(months).range([M.l, W - M.r]).padding(0.25);
+const y = d3.scaleLinear().domain([0, d3.max(table, t => d3.sum(cats, c => t[c])) || 1]).nice().range([H - M.b, M.t]);
+const svg = d3.select(el).append('svg').attr('width', W).attr('height', H);
+svg.append('g').attr('transform', 'translate(0,' + (H - M.b) + ')').call(d3.axisBottom(x).tickFormat(m => m + '월').tickSizeOuter(0));
+svg.append('g').attr('transform', 'translate(' + M.l + ',0)').call(d3.axisLeft(y).ticks(5)).call(g => g.select('.domain').remove());
+const tip = d3.select(el).append('div').attr('class', 'sp-tip').style('opacity', 0);
+svg.append('g').selectAll('g').data(d3.stack().keys(cats)(table)).join('g').style('fill', (s, i) => PAL[i % PAL.length])
+.selectAll('rect').data(s => s.map(v => Object.assign(v, {key: s.key}))).join('rect')
+.attr('x', v => x(v.data.month)).attr('width', x.bandwidth()).attr('y', v => y(v[1])).attr('height', v => Math.max(0, y(v[0]) - y(v[1])))
+.style('cursor', 'pointer')
+.on('mousemove', (e, v) => { const [px, py] = d3.pointer(e, el); tip.style('opacity', 1).style('left', Math.min(px + 12, W - 170) + 'px').style('top', (py - 10) + 'px').text(v.data.month + '월 · ' + (NAMES[v.key] || v.key) + ': ' + (v[1] - v[0]) + '개'); })
+.on('mouseleave', () => tip.style('opacity', 0))
+.on('click', (e, v) => pickMonth(v.data.month, true));
+const lg = d3.select(el).append('div').style('display', 'flex').style('flex-wrap', 'wrap').style('gap', '10px').style('margin-top', '6px').style('font-size', '13px');
+cats.forEach((c, i) => { const it = lg.append('span'); it.append('span').style('display', 'inline-block').style('width', '10px').style('height', '10px').style('border-radius', '2px').style('margin-right', '4px').style('background', PAL[i % PAL.length]); it.append('span').text(NAMES[c] || c); });
+});
+</script>
+</div></body></html>
