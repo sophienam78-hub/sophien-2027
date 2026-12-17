@@ -107,7 +107,7 @@ document.head.appendChild(s);
 <h1 id="title"><em>2027</em> 소피앤에듀 연간플랜</h1>
 <p class="sp-hsub">1관 소피앤영어학원 장기점 · 2관 소피앤영어수학학원 본리점<br>학원전자 연간플랜 챌린지 · 구글시트와 연결되어 시트를 고치면 여기도 바로 바뀝니다.</p>
 <div class="sp-hrow">
-<a class="sp-dash" href="#year">★ 1년 한눈에 보기</a>
+<a class="sp-dash" href="https://claude.ai/artifact/AeSq7F2PnqQz9XHGxiGSww" target="_blank" rel="noopener">★ 소피앤 대시보드 바로가기 ↗</a><a class="sp-pill" href="#year" style="text-decoration:none">1년 한눈에 보기</a>
 <span class="sp-pill sp-src" id="src">…</span><span class="sp-pill" id="dday">2027년까지 <b>D-?</b></span>
 </div>
 </header>
@@ -363,5 +363,51 @@ const go=k=>{window.sp.calMonth=((window.sp.calMonth-1+k+12)%12)+1;dash.draw('ca
 document.getElementById('calPrev').onclick=()=>go(-1);
 document.getElementById('calNext').onclick=()=>go(1);
 if(typeof pickMonth==='function'){const _pm=pickMonth;pickMonth=function(m,s){window.sp.calMonth=m;_pm(m,s);dash.draw('cal');dash.draw('calList')}}
+})();
+</script>
+<style>
+.sp-kpi{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.sp-kpi:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,31,61,.12)}
+.sp-kpi.on{outline:2px solid var(--gold)}
+.sp-kpi .more{font-size:12px;color:var(--mute);margin-top:6px}
+.sp-kdet{margin-top:14px;display:none}
+.sp-kdet.show{display:block}
+.sp-kdet h3{margin:0 0 10px;font-family:'Noto Serif KR',serif;color:var(--navy);font-size:18px}
+.sp-kdet .r{display:flex;gap:12px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.sp-kdet .r span:first-child{min-width:54px;font-weight:700;color:var(--gold)}
+</style>
+<script>
+(function(){
+const mk=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const kp=document.querySelector('#kpis .sp-kpis');if(!kp)return;
+const det=mk('div','sp-card sp-kdet');kp.after(det);
+const NAMES={seminar:'설명회·간담회',film:'🎬 인강 촬영일',talk:'🎤 영어말하기대회',camp:'방학특강',event:'이벤트 수업',test:'월말평가'};
+const clean=s=>String(s).split('\n').map(x=>x.replace(/^[\s-]+/,'').trim()).filter(Boolean);
+function rows(k,plan){
+const L=c=>plan.filter(r=>r.cat===c).flatMap(r=>clean(r.text).map(s=>({m:r.month,s})));
+const main=L('주요일정 (학원)');
+if(k==='seminar')return L('설명회');
+if(k==='film'){const o=[];L('회의').forEach(({m,s})=>{const x=s.match(/🎬\s*([\d\/·]+)(\([^)]*\))?\s*촬영:?\s*(.*)/);if(x)x[1].split('·').filter(Boolean).forEach(d=>o.push({m,s:d+'(일) 촬영 · '+(x[3]||'')}))});return o}
+if(k==='talk')return main.filter(x=>x.s.includes('말하기대회'));
+if(k==='camp')return main.filter(x=>/특강[^:]*:\s*\d/.test(x.s));
+if(k==='event')return main.filter(x=>x.s.includes('이벤트 수업'));
+if(k==='test'){const ms=[...new Set(main.filter(x=>x.s.includes('월말평가')).map(x=>x.m))];return ms.map(m=>({m,s:'월말평가 (매달 마지막 주)'}))}
+return[];
+}
+let cur=null;
+function show(k){
+const d=dash.data('plan');if(d.status!=='ok')return;
+document.querySelectorAll('#kpis .sp-kpi').forEach(c=>c.classList.toggle('on',c.dataset.k===k&&cur!==k));
+if(cur===k){cur=null;det.classList.remove('show');return}
+cur=k;const rs=rows(k,d.data);det.replaceChildren(mk('h3',null,NAMES[k]+' · '+rs.length+'건'));
+if(!rs.length)det.append(mk('p','sp-sub','적힌 일정이 없어요.'));
+rs.forEach(x=>{const r=mk('div','r');r.append(mk('span',null,x.m+'월'),mk('span',null,x.s));det.append(r)});
+det.classList.add('show');det.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+document.querySelectorAll('#kpis .sp-kpi').forEach(c=>{
+const n=c.querySelector('[data-draw]');if(!n)return;const k=n.dataset.draw.replace('k_','');c.dataset.k=k;
+c.setAttribute('role','button');c.tabIndex=0;c.append(mk('div','more','눌러서 일정 보기 ▾'));
+c.addEventListener('click',()=>show(k));c.addEventListener('keydown',e=>{if(e.key==='Enter')show(k)});
+});
 })();
 </script>
