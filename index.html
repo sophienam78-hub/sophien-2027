@@ -414,3 +414,41 @@ c.addEventListener('click',()=>show(k));c.addEventListener('keydown',e=>{if(e.ke
 <style>.sp-kpi .num{display:inline-block}.sp-kpi .ck{display:inline-block;margin-left:8px;vertical-align:middle;font-size:13px;font-weight:800;color:#d93025;border:1.5px solid #d93025;border-radius:999px;padding:2px 9px;background:#fff5f4}.sp-kpi .more{color:#d93025;font-weight:700}</style>
 <script>document.querySelectorAll('#kpis .sp-kpi').forEach(c=>{const n=c.querySelector('.num');if(n&&!c.querySelector('.ck')){const s=document.createElement('span');s.className='ck';s.textContent='👆 클릭';n.after(s)}const m=c.querySelector('.more');if(m)m.textContent='클릭하면 일정이 펼쳐져요 ▾'});</script>
 <style>@keyframes ckp{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}.sp-kpi .ck{animation:ckp 1.3s ease-in-out infinite}.sp-kpi:hover .ck{animation:none;background:#d93025;color:#fff}</style>
+<style>
+.sp-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 16px}
+.sp-tools .ai{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:15px;padding:10px 20px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#1e3566,#0f1f3d);box-shadow:0 0 0 3px rgba(217,169,46,.55),0 6px 18px rgba(15,31,61,.35);animation:aiglow 2.4s ease-in-out infinite}
+.sp-tools .ai b{color:#ffe08a}
+@keyframes aiglow{50%{box-shadow:0 0 0 6px rgba(217,169,46,.25),0 6px 24px rgba(217,169,46,.55)}}
+.sp-tools .sx{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border-radius:999px;background:#fffaf0;border:2px solid #d9a92e;box-shadow:0 0 0 4px rgba(217,169,46,.18)}
+.sp-tools .sx input{flex:1;border:0;background:transparent;font:inherit;font-size:15px;outline:none;color:var(--navy)}
+.sp-tools .sx button{border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;background:linear-gradient(135deg,#ffe08a,#d9a92e);color:#0f1f3d;cursor:pointer}
+.sp-sres{margin:-4px 0 16px}
+.sp-sres .r{display:flex;gap:12px;padding:8px 6px;border-bottom:1px solid var(--line);font-size:15px}
+.sp-sres .r .m{min-width:46px;font-weight:700;color:var(--gold)}
+.sp-sres .r .c{min-width:74px;color:var(--mute);font-size:13px}
+.sp-sres mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 2px}
+</style>
+<script>
+(function(){
+const mk=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const h=document.querySelector('#kpis h2');if(!h)return;
+const bar=mk('div','sp-tools');
+const ai=mk('a','ai');ai.href='https://claude.ai/artifact/LGcc28s99wWqYz8kSBFDkm';ai.target='_blank';ai.rel='noopener';ai.append(mk('b',null,'✦'),' AI 비서 ↗');
+const sx=mk('div','sx');const inp=mk('input');inp.type='search';inp.placeholder='🔍 연간플랜 검색 (예: 말하기대회, TOSEL, 설명회, 3월)';const go=mk('button',null,'검색');go.type='button';sx.append(inp,go);
+bar.append(ai,sx);h.after(bar);
+const res=mk('div','sp-card sp-sres');res.style.display='none';bar.after(res);
+const NAMES={'주요일정 (학원)':'주요일정','학생관리 (상담)':'학생관리','회의':'회의·촬영'};
+function hl(text,q){const s=mk('span');let i=0,low=text.toLowerCase(),ql=q.toLowerCase();let j;while((j=low.indexOf(ql,i))>-1){s.append(text.slice(i,j));s.append(mk('mark',null,text.slice(j,j+q.length)));i=j+q.length}s.append(text.slice(i));return s}
+function run(){
+const q=inp.value.trim();res.replaceChildren();if(!q){res.style.display='none';return}
+const d=dash.data('plan');if(d.status!=='ok'){res.style.display='block';res.append(mk('p','sp-sub','불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.'));return}
+const mm=q.match(/^(\d{1,2})월$/);
+const out=[];d.data.forEach(r=>String(r.text).split('\n').map(x=>x.replace(/^[\s-]+/,'').trim()).filter(Boolean).forEach(s=>{if(mm?r.month===+mm[1]:(s.toLowerCase().includes(q.toLowerCase())||String(r.cat).includes(q)))out.push({m:r.month,c:r.cat,s})}));
+out.sort((a,b)=>a.m-b.m);res.style.display='block';
+res.append(mk('h3',null,'"'+q+'" 검색 결과 · '+out.length+'건'));
+if(!out.length)res.append(mk('p','sp-sub','찾는 내용이 없어요. 다른 낱말로 찾아보세요.'));
+out.slice(0,120).forEach(x=>{const r=mk('div','r');r.append(mk('span','m',x.m+'월'),mk('span','c',NAMES[x.c]||x.c));const t=mk('span');t.append(mm?x.s:hl(x.s,q));r.append(t);res.append(r)});
+}
+go.onclick=run;inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)run()});inp.addEventListener('search',run);
+})();
+</script>
