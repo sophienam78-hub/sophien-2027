@@ -68,6 +68,7 @@ footer small{display:block;font-size:1rem;font-weight:700;margin-top:8px}
 .chips{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:10px}.chips li{background:var(--navy);color:#fff;font-weight:900;border-radius:999px;padding:10px 22px;font-size:1.1rem}
 .awards{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;width:100%;text-align:center}.awards li{background:var(--navy);border-radius:12px;padding:10px 6px;font-size:.95rem;color:#E6ECF7}.awards li b{display:block;font-size:1.6rem;color:#fff;line-height:1.2}.awards li.gold{background:var(--gold);color:var(--navy);font-weight:700}.awards li.gold b{color:var(--navy)}
 .letter{margin-top:28px;border:2px solid var(--gold);border-radius:22px;background:#FFFDF6;padding:30px 28px}.letter small{font-weight:900;letter-spacing:.2em;color:#7A5200}.letter h2{margin:10px 0 14px}.letter p{margin:0 0 12px;font-size:1.08rem;line-height:1.8}.letter .sign{text-align:right;font-weight:900;margin:6px 0 0}
+.grade{background:#fff;border-radius:14px;padding:16px 18px 6px}.grade>span{display:inline-block;background:var(--navy);color:#fff;font-weight:900;border-radius:999px;padding:3px 16px;margin-bottom:8px}.grade dl{margin:0;display:grid;grid-template-columns:72px 1fr;gap:0 12px;padding:10px 0;border-top:1px solid #E8DFC9}.grade dt{font-weight:900;color:#7A5200}.grade dd{margin:0;color:var(--ink);font-size:.95rem}.grade dd b{display:block;color:var(--navy);font-size:1.08rem;line-height:1.4}
 </style></head>
 <body>
 <div class="wrap"><header><img src="speech-logo.png" alt="소피앤영어학원 로고"><span class="pill">2027 겨울방학 특강</span></header></div>
@@ -86,16 +87,13 @@ footer small{display:block;font-size:1rem;font-weight:700;margin-top:8px}
 <section><div class="story">
 <span class="pill" style="background:var(--navy);color:#fff;font-size:.9rem;font-weight:700">인근 중학교 말하기 수행평가 대비</span>
 <h2 style="margin-top:16px">중학교에 가면,<br>말하기가 곧 성적입니다.</h2>
-<div class="grid" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-<div class="step"><i>대건중 · 프레젠테이션</i><h3>가장 가고 싶은 나라 소개하기</h3></div>
-<div class="step"><i>효성중 · 프레젠테이션</i><h3>Recycling(재활용) 발표하기</h3></div>
-<div class="step"><i>새본리중 · 3학년 2학기</i><h3>인생 영화 추천하기 (110단어 이상)</h3></div>
-<div class="step"><i>원화중 · 2학년 (IB)</i><h3>친구 고민에 공감하고 조언하기</h3></div>
-<div class="step"><i>용산중 · 1학년 1학기</i><h3>식습관 개선 실천 계획 말하기 (10%)</h3></div>
-<div class="step"><i>성서중 · 1학년</i><h3>특별한 경험 공유하는 말하기 (15%)</h3></div>
+<p class="say" style="font-weight:900;margin:18px 0 12px">효성중 · 대건중 · 성서중 · 새본리중 · 용산중 · 원화중 실제 수행평가 주제와 질문</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<div class="grade"><span>중1</span><dl><dt>효성중</dt><dd><b>가장 좋아하는 대상 묘사하기</b>Q. What is your favorite thing? What is it like?</dd></dl><dl><dt>용산중</dt><dd><b>식습관 개선 실천 계획 말하기</b>Q. What will you do to eat healthier?</dd></dl><dl><dt>성서중</dt><dd><b>특별한 경험 공유하는 말하기</b>Q. What was your special experience?</dd></dl></div>
+<div class="grade"><span>중2</span><dl><dt>대건중</dt><dd><b>발명품 안내·홍보하기 (구술형)</b>Q. What is your invention? How does it help people?</dd></dl><dl><dt>성서중</dt><dd><b>생활영어 말하기</b>Q. What do you usually do after school?</dd></dl><dl><dt>원화중</dt><dd><b>친구 고민에 공감하고 조언하기</b>Q. Your friend has a problem. What would you say?</dd></dl></div>
+<div class="grade"><span>중3</span><dl><dt>효성중</dt><dd><b>나의 위안 음식 발표하기</b>Q. What is your comfort food, and why?</dd></dl><dl><dt>새본리중</dt><dd><b>인생 영화 추천하기</b>Q. What movie will you introduce? Why is it touching?</dd></dl><dl><dt>성서중</dt><dd><b>일상생활 맥락에 맞는 영어 말하기</b>Q. What would you say in this situation?</dd></dl></div>
+<div class="grade"><span>프레젠테이션</span><dl><dt>대건중</dt><dd><b>가장 가고 싶은 나라 소개하기</b>Q. Which country do you want to visit most, and why?</dd></dl><dl><dt>효성중</dt><dd><b>Recycling(재활용) 발표하기</b>Q. Why should we recycle?</dd></dl></div>
 </div>
-<p class="say" style="font-weight:900;margin-bottom:10px">효성중 · 대건중 · 성서중 · 새본리중 · 용산중 · 원화중 수행평가 주제 예시</p>
-<ul class="chips" style="margin-bottom:0"><li style="font-size:1rem;padding:8px 18px">가고 싶은 나라 소개</li><li style="font-size:1rem;padding:8px 18px">Recycling 발표</li><li style="font-size:1rem;padding:8px 18px">장래희망 말하기</li><li style="font-size:1rem;padding:8px 18px">존경하는 사람 소개</li><li style="font-size:1rem;padding:8px 18px">인생 영화 추천</li><li style="font-size:1rem;padding:8px 18px">친구에게 조언하기</li></ul>
 <p class="say">프레젠테이션부터 장래희망, 존경하는 사람 소개까지. 내 원고를 쓰고, 외워서 발표하고, 자료를 들고 설명하는 대회 준비 과정이 <b>그대로 중학교 수행평가 연습</b>입니다.</p>
 </div>
 <div class="letter"><small>A LETTER TO PARENTS</small><h2>학부모님께 드리는 편지</h2><p>어른에게도 쉽지 않은 일입니다. 떨리는 목소리를 가다듬고, 수많은 눈길 앞에서 내 생각을 끝까지 전하는 일. 그것도 <b>우리말이 아닌 영어로</b> 말이지요.</p><p>그 어려운 일을, <b>이번 방학 우리 아이들과 함께 해 보려 합니다.</b> 저도 초등 아들을 둔 엄마로서, 아들과 함께 고려대 말하기대회를 준비하고 있습니다.</p><p>대본 한 줄부터 무대 위 마지막 인사까지, 제가 곁에서 한 명 한 명 코칭하겠습니다. 결과보다 귀한 것은 무대에 서기까지 아이가 자라는 그 시간이니까요. <b>엄마와 같은 마음으로 지도하겠습니다.</b></p><p class="sign">소피앤에듀 대표원장 남임경 드림</p></div>
