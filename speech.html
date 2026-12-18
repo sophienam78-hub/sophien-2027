@@ -82,7 +82,22 @@ footer small{display:block;font-size:1rem;font-weight:700;margin-top:8px}
 footer{padding-bottom:110px}
 .slot span em{display:inline-block;font-style:normal;background:#8B0029;color:#fff;font-size:.8rem;font-weight:900;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
 @media(prefers-reduced-motion:reduce){.cta{animation:none}}
+.apply{display:grid;gap:14px;max-width:560px;margin-top:8px}
+.apply label{display:grid;gap:6px;font-weight:700}
+.apply input[type=text],.apply input[type=tel]{font:inherit;padding:14px 16px;border:2px solid #C9D4E8;border-radius:12px;min-height:48px;color:var(--navy);background:#fff}
+.apply input:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-color:var(--navy)}
+.apply .agree{grid-template-columns:auto 1fr;align-items:start;gap:10px;font-weight:500;font-size:.95rem;color:var(--ink)}
+.apply .agree input{width:22px;height:22px;margin-top:2px}
+.result{font-weight:900;font-size:1.1rem;margin:4px 0 0}
+.result.ok{color:#0B6B3A}.result.err{color:#8B0029}
+.slot span em.few{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.45}}
+.slot.full{cursor:not-allowed}.slot.full input{cursor:not-allowed}
+.slot.full span{background:#EEF0F4;border-color:#D5D9E2;color:#7A8499}
+.slot.full span em{background:#5B6478}
+@media(prefers-reduced-motion:reduce){.slot span em.few{animation:none}}
 .refund{margin-top:16px;border:2px solid #C9D4E8;border-radius:14px;padding:16px 20px;color:var(--ink);line-height:1.8}.refund b{color:var(--navy);margin-right:6px}
+.pay{border:2px solid #C9D4E8;border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 22px;margin:0}.pay legend{font-weight:700;padding:0 6px}.pay label{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px}.pay input{width:20px;height:20px}
 a.proof{text-decoration:none;color:#fff;transition:transform .15s}a.proof:hover{color:#fff;transform:translateY(-2px);border-color:#FFD76A}a.proof:focus-visible{outline:3px solid #fff;outline-offset:3px}.proof .more{width:100%;display:block;background:var(--gold);color:var(--navy);font-weight:900;border-radius:10px;padding:10px 14px;text-align:center;font-size:1rem}
 @media(prefers-reduced-motion:reduce){a.proof{transition:none}a.proof:hover{transform:none}}
 </style></head>
@@ -165,18 +180,27 @@ a.proof{text-decoration:none;color:#fff;transition:transform .15s}a.proof:hover{
 <section id="apply">
 <div class="urgent">선착순 마감 · 타임별 단 6명<small>정원이 차면 그 타임은 바로 마감됩니다</small></div>
 <h2><span class="hl">고민하는 시간에 마감됩니다.</span><br>지금 타임을 골라 신청하세요</h2>
-<p class="sub">다니실 관과 학년에 맞는 타임을 선택하고 버튼을 누르면, 선택한 타임이 적힌 신청 문자가 열립니다. 타임별 6명 소수 정원입니다.</p>
+<p class="sub">다니실 관과 학년에 맞는 타임을 선택하고 아래 내용을 적어 신청하면 대표원장에게 바로 전송됩니다. 타임별 6명 소수 정원입니다.</p>
 <fieldset class="slots"><legend class="sr">관과 수업 타임 선택</legend>
 <p class="hall">1관 장기점 · 월·수·금 60분 · 총 9회</p>
-<label class="slot"><input type="radio" name="slot" value="1관 장기점 · 초등 1~3학년 (월·수·금 오전 11:00~12:00)" checked><span><b>초등 1~3학년</b>오전 11:00 ~ 12:00<small>월 · 수 · 금 <em>선착순 6명</em></small></span></label>
-<label class="slot"><input type="radio" name="slot" value="1관 장기점 · 초등 4~6학년 (월·수·금 낮 12:00~1:00)"><span><b>초등 4~6학년</b>낮 12:00 ~ 1:00<small>월 · 수 · 금 <em>선착순 6명</em></small></span></label>
+<label class="slot"><input type="radio" name="slot" value="1관 장기점 · 초등 1~3학년 (월·수·금 오전 11:00~12:00)" checked><span><b>초등 1~3학년</b>오전 11:00 ~ 12:00<small>월 · 수 · 금 <em class="left">선착순 6명</em></small></span></label>
+<label class="slot"><input type="radio" name="slot" value="1관 장기점 · 초등 4~6학년 (월·수·금 낮 12:00~1:00)"><span><b>초등 4~6학년</b>낮 12:00 ~ 1:00<small>월 · 수 · 금 <em class="left">선착순 6명</em></small></span></label>
 <p class="hall">2관 본리점 · 화·목 90분 · 총 6회</p>
-<label class="slot"><input type="radio" name="slot" value="2관 본리점 · 초등 1~3학년 (화·목 오전 10:00~11:30)"><span><b>초등 1~3학년</b>오전 10:00 ~ 11:30<small>화 · 목 <em>선착순 6명</em></small></span></label>
-<label class="slot"><input type="radio" name="slot" value="2관 본리점 · 초등 4~6학년 (화·목 오전 11:30~낮 1:00)"><span><b>초등 4~6학년</b>오전 11:30 ~ 1:00<small>화 · 목 <em>선착순 6명</em></small></span></label>
+<label class="slot"><input type="radio" name="slot" value="2관 본리점 · 초등 1~3학년 (화·목 오전 10:00~11:30)"><span><b>초등 1~3학년</b>오전 10:00 ~ 11:30<small>화 · 목 <em class="left">선착순 6명</em></small></span></label>
+<label class="slot"><input type="radio" name="slot" value="2관 본리점 · 초등 4~6학년 (화·목 오전 11:30~낮 1:00)"><span><b>초등 4~6학년</b>오전 11:30 ~ 1:00<small>화 · 목 <em class="left">선착순 6명</em></small></span></label>
 </fieldset>
 <p class="picked" id="picked" aria-live="polite"></p>
-<a class="cta" id="smsBtn" href="sms:01042510927" style="margin-top:8px;background:var(--navy);color:#fff">이 타임으로 지금 문자 신청하기 →</a>
-<p class="note">문자가 열리지 않는 기기에서는 010-4251-0927로 “말하기대회 특강 / 타임 / 학생 이름·학년”을 보내 주세요.</p>
+<form id="applyForm" class="apply" novalidate>
+<label>학생 이름<input name="name" type="text" autocomplete="off" maxlength="30" required></label>
+<label>학교 · 학년<input name="grade" type="text" autocomplete="off" maxlength="40" placeholder="예: 장기초 3학년" required></label>
+<label>보호자 연락처<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000" required></label>
+<fieldset class="pay"><legend>결제 방법 선택</legend><label><input type="radio" name="pay" value="이코딩 앱 결제" checked> 이코딩 앱 결제</label><label><input type="radio" name="pay" value="계좌이체"> 계좌이체</label></fieldset>
+<label class="agree"><input name="agree" type="checkbox" value="yes" required><span>특강 신청 접수와 안내 연락을 위해 학생 이름, 학교·학년, 보호자 연락처를 수집하며, 특강 종료 후 파기하는 데 동의합니다.</span></label>
+<button class="cta" id="submitBtn" type="submit" style="margin-top:8px;background:var(--navy);color:#fff;border:0;cursor:pointer;font-family:inherit">이 타임으로 특강 신청 확정 →</button>
+<p class="note" style="margin-top:10px">신청하면 대표원장에게 바로 전송됩니다.</p>
+<p id="result" class="result" role="status" aria-live="polite"></p>
+</form>
+<p class="note">전송이 되지 않으면 010-4251-0927로 “말하기대회 특강 / 관·타임 / 학생 이름·학년”을 문자로 보내 주세요.</p>
 </section>
 </div>
 
@@ -186,9 +210,43 @@ a.proof{text-decoration:none;color:#fff;transition:transform .15s}a.proof:hover{
 <a class="tel" href="tel:01042510927"><span>신청 · 상담 문의</span>010-4251-0927</a>
 </div></footer>
 <script>
-(function(){var r=document.querySelectorAll('input[name=slot]'),b=document.getElementById('smsBtn'),p=document.getElementById('picked');
-function u(){var v=document.querySelector('input[name=slot]:checked').value;p.textContent='선택: '+v;
-b.href='sms:01042510927?&body='+encodeURIComponent('[소피앤 말하기대회 겨울특강 신청]\n희망 타임: '+v+'\n학생 이름/학년: ');}
-for(var i=0;i<r.length;i++)r[i].addEventListener('change',u);u();})();
+(function(){
+var ENDPOINT='https://script.google.com/macros/s/AKfycbz3LeAeSn8Ptw-n9RGS6FW6oVREvb1dGpqI5gGXA1EfhpUy-PBYdmbXixV5z6TvtvKO8A/exec';
+var radios=document.querySelectorAll('input[name=slot]'),picked=document.getElementById('picked'),form=document.getElementById('applyForm'),btn=document.getElementById('submitBtn'),res=document.getElementById('result');
+function cur(){return document.querySelector('input[name=slot]:checked');}
+function show(){var c=cur();picked.textContent=c?'선택: '+c.value:'선택할 수 있는 타임이 없습니다.';}
+function paint(left){
+  for(var i=0;i<radios.length;i++){
+    var r=radios[i],lab=r.closest('.slot'),em=lab.querySelector('em.left'),n=null;
+    for(var k in left){if(r.value.indexOf(k)===0)n=left[k];}
+    if(n===null)continue;
+    em.classList.remove('few');lab.classList.remove('full');r.disabled=false;
+    if(n<=0){em.textContent='마감';lab.classList.add('full');r.disabled=true;r.checked=false;}
+    else if(n<=2){em.textContent='마감 직전 · 잔여 '+n+'석';em.classList.add('few');}
+    else{em.textContent='잔여 '+n+'석';}
+  }
+  if(!cur()){for(var j=0;j<radios.length;j++){if(!radios[j].disabled){radios[j].checked=true;break;}}}
+  btn.disabled=!cur();show();
+}
+function load(){if(!ENDPOINT)return;fetch(ENDPOINT).then(function(r){return r.json();}).then(function(d){if(d&&d.left)paint(d.left);}).catch(function(){});}
+for(var i=0;i<radios.length;i++)radios[i].addEventListener('change',show);
+show();load();
+form.addEventListener('submit',function(ev){
+  ev.preventDefault();res.className='result';
+  var c=cur(),f=form.elements;
+  if(!c){res.textContent='선택할 수 있는 타임이 없습니다.';res.className='result err';return;}
+  if(!f.name.value.trim()||!f.grade.value.trim()||f.phone.value.replace(/[^0-9]/g,'').length<9){res.textContent='학생 이름, 학교·학년, 보호자 연락처를 모두 적어 주세요.';res.className='result err';return;}
+  if(!f.agree.checked){res.textContent='개인정보 수집 동의에 체크해 주세요.';res.className='result err';return;}
+  if(!ENDPOINT){res.textContent='지금은 전송할 수 없습니다. 010-4251-0927로 문자 주세요.';res.className='result err';return;}
+  btn.disabled=true;res.textContent='전송 중입니다…';
+  var body=new URLSearchParams({slot:c.value,name:f.name.value.trim(),grade:f.grade.value.trim(),phone:f.phone.value.trim(),agree:'yes',pay:(form.querySelector('input[name=pay]:checked')||{}).value||''});
+  fetch(ENDPOINT,{method:'POST',body:body}).then(function(r){return r.json();}).then(function(d){
+    if(d&&d.left)paint(d.left);
+    if(d&&d.ok){res.textContent='신청이 확정 접수되었습니다. 대표원장이 곧 연락드립니다.';res.className='result ok';form.reset();btn.disabled=true;btn.textContent='신청 완료';}
+    else if(d&&d.reason==='full'){res.textContent='방금 이 타임이 마감되었습니다. 다른 타임을 선택해 주세요.';res.className='result err';btn.disabled=!cur();}
+    else{res.textContent='입력 내용을 다시 확인해 주세요.';res.className='result err';btn.disabled=false;}
+  }).catch(function(){res.textContent='전송에 실패했습니다. 010-4251-0927로 문자 주세요.';res.className='result err';btn.disabled=false;});
+});
+})();
 </script>
 </body></html>
