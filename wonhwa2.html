@@ -242,6 +242,11 @@ figcaption{font-size:.8rem;color:var(--ink);margin-top:8px}
       <div class="card"><h3>독해 · 어휘</h3><p>수준별 독해 교재와 온라인 어휘 학습으로 매일 누적합니다.</p></div>
       <div class="card"><h3>말하기 · 쓰기</h3><p>수행평가에 그대로 쓰이는 영작과 발표를 평소 수업에서 훈련합니다.</p></div>
     </div>
+    <div class="card" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;border:2px solid var(--gold)">
+      <div><span class="tag">현재 수업 가능</span></div>
+      <div><b style="font-family:'Noto Serif KR',serif;font-size:1.35rem">오후 7시 ~ 9시</b><br><span style="color:var(--ink);font-size:.92rem">주 3회 · 1회 2시간 수업</span></div>
+      <div style="color:var(--ink);font-size:.94rem;flex:1 1 220px">원하시는 요일 3일을 선택하시면 그 요일로 수업을 시작할 수 있습니다. 아래 상담신청서에서 희망 요일을 함께 알려 주세요.</div>
+    </div>
     <div class="note">원화중 3학년의 2027학년도 평가 비율과 일정은 3월 학교 공시 이후 확정됩니다. 공시 즉시 분석해 학부모님께 안내드립니다.</div>
   </div>
 </section>
@@ -294,6 +299,8 @@ input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
 .slots input:checked+span{background:var(--navy);border-color:var(--navy);color:var(--gold)}
 .slots input:focus-visible+span{outline:2px solid var(--gold)}
 .slots input:disabled+span{color:#B4BDCE;background:var(--mist);text-decoration:line-through;cursor:not-allowed}
+#days input:disabled+span{text-decoration:none}
+.min44 span,.slots span{min-height:44px;display:flex;align-items:center;justify-content:center}
 .hint{font-size:.86rem;color:var(--ink);margin:8px 0 0}
 .sum{background:var(--mist);border-radius:12px;padding:14px 16px;font-size:.93rem;white-space:pre-line;margin:6px 0 16px;color:var(--navy)}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
@@ -324,6 +331,15 @@ input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
       </fieldset>
       <fieldset class="fld"><legend>③ 결과 상담 시간 <small>(약 30분)</small></legend><div id="cslots"></div>
         <p class="hint" id="chint">레벨테스트 시간을 먼저 선택해 주세요.</p></fieldset>
+      <fieldset class="fld"><legend>④ 희망 수업 요일 <small>(오후 7시 ~ 9시 · 3일 선택)</small></legend>
+        <div class="slots" id="days">
+          <label><input type="checkbox" name="day" value="월"><span>월</span></label>
+          <label><input type="checkbox" name="day" value="화"><span>화</span></label>
+          <label><input type="checkbox" name="day" value="수"><span>수</span></label>
+          <label><input type="checkbox" name="day" value="목"><span>목</span></label>
+          <label><input type="checkbox" name="day" value="금"><span>금</span></label>
+        </div>
+        <p class="hint">아직 정하지 못하셨다면 비워 두셔도 됩니다. 상담 때 함께 정합니다.</p></fieldset>
       <div class="sum" id="sum" aria-live="polite">선택하신 내용이 여기에 정리됩니다.</div>
       <div class="btns">
         <a class="btn main" id="send" href="#" aria-disabled="true">문자로 신청서 보내기</a>
@@ -371,6 +387,10 @@ function update(){
   hint.textContent=t?'레벨테스트 2시간 이후부터 선택하실 수 있습니다.':'레벨테스트 시간을 먼저 선택해 주세요.';
   var c=val('cons'),how=val('how'),name=document.getElementById('sname').value.trim(),school=document.getElementById('school').value.trim();
   msg='[소피앤영어학원 상담신청서]\n학생: '+(name||'(이름)')+' / '+(school||'(학교·학년)')+'\n① 레벨테스트: '+(t?dayLabel(t)+' '+timeLabel(t):'(선택 전)')+'\n② 결과 상담: '+how+'\n③ 상담 시간: '+(c?dayLabel(c)+' '+timeLabel(c):'(선택 전)');
+  var ds=[],dc=f.querySelectorAll('input[name=day]');
+  for(var j=0;j<dc.length;j++){if(dc[j].checked)ds.push(dc[j].value);}
+  for(var q=0;q<dc.length;q++){dc[q].disabled=ds.length>=3&&!dc[q].checked;}
+  msg+='\n④ 희망 수업: '+(ds.length?ds.join('·')+' 오후 7~9시 (주 3회)':'상담 시 결정');
   sum.textContent=msg;
   var ready=name&&t&&c;
   send.setAttribute('aria-disabled',ready?'false':'true');
