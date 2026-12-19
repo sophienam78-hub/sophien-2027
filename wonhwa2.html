@@ -458,7 +458,7 @@ sub.addEventListener('click',function(){
     if(x.ok&&String(x.j.success)==='true'){sent=true;sub.textContent='제출 완료';out.textContent='접수되었습니다. 원장이 확인 후 확정 문자를 드리겠습니다.';}
     else{throw new Error((x.j&&x.j.message)||('HTTP '+x.s));}
   })
-  .catch(function(e){sub.disabled=false;sub.textContent='상담신청서 제출하기';out.textContent='제출하지 못했습니다. "문자로 보내기"를 눌러 주세요.';out.title=String(e&&e.message||e);out.setAttribute('data-err',String(e&&e.message||e));if(/[?&]debug=1/.test(location.search))out.textContent+=' ['+String(e&&e.message||e)+']';});
+  .catch(function(e){sub.disabled=false;sub.textContent='상담신청서 제출하기';out.textContent='자동 접수가 되지 않아 문자 앱으로 연결합니다. 열린 문자를 그대로 보내 주세요.';if(send.getAttribute('aria-disabled')==='false'){setTimeout(function(){location.href=send.href;},600);}out.title=String(e&&e.message||e);out.setAttribute('data-err',String(e&&e.message||e));if(/[?&]debug=1/.test(location.search))out.textContent+=' ['+String(e&&e.message||e)+']';});
 });
 update();
 })();
