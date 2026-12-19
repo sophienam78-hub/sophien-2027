@@ -333,7 +333,7 @@ input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
 .btn.main{background:var(--gold);color:var(--navy);flex:1 1 220px;font-size:1.05rem}
 .btn.sub{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
 .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
-#copied{font-size:.86rem;color:var(--gold-d);font-weight:700;align-self:center}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;color:var(--ink);margin:0 0 16px;cursor:pointer}.agree input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--navy)}.btn:disabled{opacity:.45;cursor:not-allowed}
 .call{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:var(--navy);color:#fff;border-radius:16px;padding:18px 22px}
 .call a{color:var(--gold)}
 </style>
@@ -347,6 +347,7 @@ input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
         <div class="fld"><label for="sname">학생 이름</label><input type="text" id="sname" autocomplete="off" placeholder="예) 홍길동"></div>
         <div class="fld"><label for="school">학교 · 학년</label><input type="text" id="school" value="원화중 2학년" autocomplete="off"></div>
       </div>
+      <div class="fld"><label for="phone">보호자 연락처 <small>(확정 문자를 받으실 번호)</small></label><input type="text" id="phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
       <fieldset class="fld"><legend>① 학생 레벨테스트 <small>(약 60분 · 학생 방문)</small></legend><div id="tslots"></div></fieldset>
       <fieldset class="fld"><legend>② 결과 상담 방법 <small>(레벨테스트 이후)</small></legend>
         <div class="slots">
@@ -367,12 +368,14 @@ input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
         </div>
         <p class="hint">아직 정하지 못하셨다면 비워 두셔도 됩니다. 상담 때 함께 정합니다.</p></fieldset>
       <div class="sum" id="sum" aria-live="polite">선택하신 내용이 여기에 정리됩니다.</div>
+      <label class="agree"><input type="checkbox" id="agree"> <span>상담 예약과 안내 연락을 위해 학생 이름, 학교·학년, 보호자 연락처를 수집하며 상담 종료 후 파기하는 데 동의합니다. 제출 내용은 이메일 전송 서비스(FormSubmit)를 거쳐 원장에게 전달됩니다.</span></label>
       <div class="btns">
-        <a class="btn main" id="send" href="#" aria-disabled="true">문자로 신청서 보내기</a>
+        <button type="button" class="btn main" id="submit" disabled>상담신청서 제출하기</button>
+        <a class="btn sub" id="send" href="#" aria-disabled="true">문자로 보내기</a>
         <button type="button" class="btn sub" id="copy">내용 복사</button>
-        <span id="copied" role="status"></span>
       </div>
-      <p class="hint">버튼을 누르면 문자 앱이 열립니다. 열리지 않으면 내용을 복사해 010-4251-0927로 보내 주세요. 12월 28일 ~ 1월 1일은 학원 방학입니다.</p>
+      <p id="copied" role="status" style="font-weight:700;color:var(--gold-d);margin:12px 0 0;min-height:1.4em"></p>
+      <p class="hint">제출하시면 원장에게 바로 전달되고, 확인 후 확정 문자를 드립니다. 제출이 되지 않으면 "문자로 보내기"를 누르시거나 내용을 복사해 010-4251-0927로 보내 주세요. 12월 28일 ~ 1월 1일은 학원 방학입니다.</p>
     </form>
     <div class="call"><span>전화 문의</span><a href="tel:01042510927" style="font-weight:900;font-size:1.5rem;text-decoration:none">010-4251-0927</a></div>
   </div>
@@ -412,7 +415,8 @@ function build(box,list,name){
     inp.type='radio';inp.name=name;inp.value=s;sp.textContent=timeLabel(s);lab.appendChild(inp);lab.appendChild(sp);row.appendChild(lab);
   });
 }
-var f=document.getElementById('f'),sum=document.getElementById('sum'),send=document.getElementById('send'),hint=document.getElementById('chint'),msg='';
+var f=document.getElementById('f'),sum=document.getElementById('sum'),send=document.getElementById('send'),hint=document.getElementById('chint'),msg='',data={},sent=false,sub=document.getElementById('submit'),out=document.getElementById('copied');
+var ENDPOINT='https://formsubmit.co/ajax/sophienam78@gmail.com';
 build(document.getElementById('tslots'),TEST,'test');build(document.getElementById('cslots'),CONS,'cons');
 function val(n){var c=f.querySelector('input[name='+n+']:checked');return c?c.value:'';}
 function update(){
@@ -423,14 +427,17 @@ function update(){
   for(var h=0;h<hs.length;h++){hs[h].disabled=!t;if(!t)hs[h].checked=false;}
   document.getElementById('hhint').textContent=t?'레벨테스트 결과를 방문 또는 전화로 안내해 드립니다.':'레벨테스트 시간을 먼저 선택해 주세요.';
   hint.textContent=t?'레벨테스트 2시간 이후부터 선택하실 수 있습니다. 방문 상담은 12월 24일(목)까지 가능하며, 이후 날짜는 유선 상담으로 진행합니다.':'레벨테스트 시간을 먼저 선택해 주세요.';
-  var c=val('cons'),how=val('how'),name=document.getElementById('sname').value.trim(),school=document.getElementById('school').value.trim();
-  msg='[소피앤영어학원 상담신청서]\n학생: '+(name||'(이름)')+' / '+(school||'(학교·학년)')+'\n① 레벨테스트: '+(t?dayLabel(t)+' '+timeLabel(t):'(선택 전)')+'\n② 결과 상담: '+(how||'(선택 전)')+'\n③ 상담 시간: '+(c?dayLabel(c)+' '+timeLabel(c):'(선택 전)');
+  var c=val('cons'),how=val('how'),name=document.getElementById('sname').value.trim(),school=document.getElementById('school').value.trim(),phone=document.getElementById('phone').value.trim();
+  msg='[소피앤영어학원 상담신청서]\n학생: '+(name||'(이름)')+' / '+(school||'(학교·학년)')+'\n보호자 연락처: '+(phone||'(연락처)')+'\n① 레벨테스트: '+(t?dayLabel(t)+' '+timeLabel(t):'(선택 전)')+'\n② 결과 상담: '+(how||'(선택 전)')+'\n③ 상담 시간: '+(c?dayLabel(c)+' '+timeLabel(c):'(선택 전)');
   var ds=[],dc=f.querySelectorAll('input[name=day]');
   for(var j=0;j<dc.length;j++){if(dc[j].checked)ds.push(dc[j].value);}
   for(var q=0;q<dc.length;q++){dc[q].disabled=ds.length>=3&&!dc[q].checked;}
   msg+='\n④ 희망 수업: '+(ds.length?ds.join('·')+' 오후 7~9시 (주 3회)':'상담 시 결정');
   sum.textContent=msg;
   var ready=name&&t&&c&&how;
+  data={name:name,school:school,phone:phone,test:t?dayLabel(t)+' '+timeLabel(t):'',how:how,cons:c?dayLabel(c)+' '+timeLabel(c):'',days:ds.length?ds.join('·')+' 오후 7~9시':'상담 시 결정'};
+  var okPhone=phone.replace(/\D/g,'').length>=9;
+  if(!sent)sub.disabled=!(ready&&okPhone&&document.getElementById('agree').checked);
   send.setAttribute('aria-disabled',ready?'false':'true');
   send.href=ready?'sms:01042510927?&body='+encodeURIComponent(msg):'#';
 }
@@ -439,6 +446,19 @@ document.getElementById('copy').addEventListener('click',function(){
   var out=document.getElementById('copied');
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(function(){out.textContent='복사되었습니다';},function(){out.textContent='복사하지 못했습니다. 길게 눌러 복사해 주세요.';});}
   else{out.textContent='길게 눌러 복사해 주세요.';}
+});
+sub.addEventListener('click',function(){
+  if(sub.disabled)return;
+  sub.disabled=true;sub.textContent='전송 중…';out.textContent='';
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
+    _subject:'[소피앤] 상담신청서 접수 · '+data.name+' ('+data.school+')',_template:'table',_captcha:'false',
+    '학생':data.name+' / '+data.school,'보호자 연락처':data.phone,'① 레벨테스트':data.test,'② 결과 상담 방법':data.how,'③ 결과 상담 시간':data.cons,'④ 희망 수업 요일':data.days,'접수 페이지':'원화중 예비중3 커리큘럼'})})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+  .then(function(x){
+    if(x.ok&&String(x.j.success)==='true'){sent=true;sub.textContent='제출 완료';out.textContent='접수되었습니다. 원장이 확인 후 확정 문자를 드리겠습니다.';}
+    else{throw new Error('fail');}
+  })
+  .catch(function(){sub.disabled=false;sub.textContent='상담신청서 제출하기';out.textContent='제출하지 못했습니다. "문자로 보내기"를 눌러 주세요.';});
 });
 update();
 })();
