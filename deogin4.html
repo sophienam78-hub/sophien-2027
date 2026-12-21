@@ -287,13 +287,13 @@ input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
       </fieldset>
       <fieldset class="fld" id="cbox"><legend>③ 유선 상담 시간 <small>(평일 오후 2시 ~ 6시 · 약 30분)</small></legend><div id="cslots"></div>
         <p class="hint" id="chint"></p></fieldset>
-      <fieldset class="fld"><legend>④ 희망 수업 시작 시간</legend>
+      <fieldset class="fld"><legend>희망 수업 시작 시간</legend>
         <div class="slots">
           <label><input type="radio" name="time" value="하교 후 바로 (오후 3시)"><span>하교 후 바로 (3시)</span></label>
           <label><input type="radio" name="time" value="오후 4시"><span>오후 4시</span></label>
           <label><input type="radio" name="time" value="오후 5시 이후"><span>오후 5시 이후</span></label>
         </div></fieldset>
-      <fieldset class="fld"><legend>⑤ 차량 이용</legend>
+      <fieldset class="fld"><legend>차량 이용</legend>
         <div class="slots">
           <label><input type="radio" name="car" value="하원 차량 문의"><span>하원 차량 문의</span></label>
           <label><input type="radio" name="car" value="이용 안 함"><span>이용 안 함</span></label>
@@ -361,7 +361,7 @@ function update(){
   hint.textContent='레벨테스트 이후 시간만 선택하실 수 있습니다.';
   var c=val('cons'),name=document.getElementById('sname').value.trim(),school=document.getElementById('school').value.trim();
   var consText=!how?'(선택 전)':(phone?'유선 상담 · '+(c?dayLabel(c)+' '+timeLabel(c):'(시간 선택 전)'):'테스트 당일 방문 상담');
-  msg='[소피앤 상담신청서]\n학생: '+(name||'(이름)')+' / '+(school||'(학교·학년)')+'\n희망 과목: '+val('subj')+'\n① 레벨테스트: '+(t?dayLabel(t)+' '+timeLabel(t):'(선택 전)')+'\n② 결과 상담: '+consText+'\n③ 희망 수업 시간: '+(val('time')||'상담 시 결정')+'\n④ 차량: '+(val('car')||'상담 시 결정');
+  msg='[소피앤 상담신청서]\n학생: '+(name||'(이름)')+' / '+(school||'(학교·학년)')+'\n희망 과목: '+val('subj')+'\n① 레벨테스트: '+(t?dayLabel(t)+' '+timeLabel(t):'(선택 전)')+'\n② 결과 상담: '+consText+'\n희망 수업 시간: '+(val('time')||'상담 시 결정')+'\n차량: '+(val('car')||'상담 시 결정');
   sum.textContent=msg;
   var ready=name&&t&&how&&(!phone||c);
   send.setAttribute('aria-disabled',ready?'false':'true');
