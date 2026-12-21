@@ -106,7 +106,7 @@ figcaption{font-size:.8rem;color:var(--ink);margin-top:8px}
 .flow{display:grid;gap:12px;counter-reset:s}
 @media (min-width:680px){.flow{grid-template-columns:repeat(3,1fr)}}
 .flow div{background:var(--deep);border:1px solid rgba(200,169,119,.45);border-radius:14px;padding:18px}
-.flow div::before{counter-increment:s;content:"STEP " counter(s);display:block;color:var(--gold);font-weight:900;font-size:.8rem;letter-spacing:.1em;margin-bottom:4px}
+.flow div:not([style])::before{counter-increment:s;content:"STEP " counter(s);display:block;color:var(--gold);font-weight:900;font-size:.8rem;letter-spacing:.1em;margin-bottom:4px}
 .flow b{display:block;font-size:1.08rem}
 .flow p{margin:4px 0 0;color:#CFC8B8;font-size:.9rem}
 .call{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:var(--gold);color:var(--navy);border-radius:16px;padding:18px 22px}
@@ -156,6 +156,16 @@ input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
 .fee b{display:block;font-family:'Noto Serif KR',serif;font-size:1.6rem;margin:4px 0}
 .fee .best{border:2px solid var(--gold)}
 
+
+.tot{width:100%;border-collapse:separate;border-spacing:0;font-size:.92rem;margin-top:6px}
+.tot th,.tot td{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.tot thead th{font-size:.8rem;color:var(--ink);font-weight:700}
+.tot tbody th{font-family:'Noto Serif KR',serif;color:var(--gold-d);font-weight:900;white-space:nowrap}
+.tot td b{display:block;font-size:.95rem}.tot td small{display:block;font-size:.78rem;color:var(--ink);margin-top:2px}
+.sg{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:700;margin-top:3px}
+.sg.ok{background:#E3F1E6;color:#1F6B33}.sg.few{background:#FBEFC9;color:#7A5A00}.sg.full{background:#F6DCDC;color:#A32020}
+.tot2 td,.tot2 th{padding:8px 4px}
+.scroll{overflow-x:auto}
 </style></head>
 <body>
 <div class="wrap top">
@@ -167,7 +177,7 @@ input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
     <p class="eyebrow">SOPHIEN ENGLISH &amp; MATH · 2027</p>
     <h1>덕인초 예비4학년<br><em>영어 · 수학 안내</em></h1>
     <p class="sub">통화로 말씀드린 내용을 한 장에 정리했습니다. 새 학기 전에 학원을 옮기시는 학부모님께서 궁금해하시는 순서대로 담았습니다.</p>
-    <div class="meta"><span>덕인초 하교 후 도보</span><span>영어 · 수학 한 곳에서</span><span>2027 새 학기</span></div>
+    <div class="meta"><span>덕인초 도보 5분</span><span>영어 · 수학 한 곳에서</span><span>2027 새 학기</span></div>
   </div>
   <div class="stats">
     <div><b>주 5회</b><small>월 ~ 금 매일 수업</small></div>
@@ -183,7 +193,7 @@ input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
     <h2>이사 오시면서 걱정하신<br><em>세 가지</em>부터 답해 드립니다</h2>
     <p class="lead">통화에서 어머님이 물으신 내용입니다. 확인이 필요한 부분은 확인해서 따로 연락드리겠습니다.</p>
     <div class="why3">
-      <div class="card"><div class="k">시간</div><h3>학교 마치고 바로 올 수 있습니다</h3><p>덕인초에서 걸어서 오는 거리입니다. 하교 후 바로 시작하는 오후 3시 타임은 찾는 분이 많아, 원하시면 자리부터 확인해 드립니다.</p></div>
+      <div class="card"><div class="k">시간</div><h3>학교 마치고 바로 올 수 있습니다</h3><p>덕인초에서 걸어서 5분입니다. 올해 덕인초 4학년은 대부분 오후 2시에 시작하고, 6교시가 있는 날은 3시에 시작합니다. 요일별 남은 자리는 아래 표에 정리했습니다.</p></div>
       <div class="card"><div class="k">귀가</div><h3>집에 가는 길은 확인해서 알려드립니다</h3><p>차량은 한 대가 동선에 따라 움직여 시간대마다 탑승 가능 여부가 다릅니다. 하원 동선을 확인한 뒤 담당 원장이 직접 연락드립니다.</p></div>
       <div class="card"><div class="k">과목</div><h3>영어와 수학을 한 곳에서 합니다</h3><p>영어 60분을 마치고 바로 수학 60분으로 이어집니다. 비 오는 날, 추운 날 학원을 옮겨 다니지 않아도 됩니다.</p></div>
     </div>
@@ -234,9 +244,36 @@ input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <div class="no">04 — 시간표와 남은 자리</div>
+    <h2>덕인초 하교 후 영어 · 수학, 이렇게 가능합니다</h2>
+    <p class="lead">12월 21일 본리점 시간표 기준입니다. 하교 후 바로 와서 영어와 수학을 이어서 하는 조합을 요일별로 골랐습니다.</p>
+    <div class="card">
+      <div class="scroll"><table class="tot">
+        <thead><tr><th>요일</th><th>영어</th><th>수학</th><th>순서</th></tr></thead>
+        <tbody>
+<tr><th>월</th><td><b>오후 2시</b><span class="sg ok">여유</span></td><td><b>오후 3시</b><span class="sg few">1자리</span></td><td><small>영어 → 수학</small></td></tr>
+<tr><th>화</th><td><b>오후 4시</b><span class="sg few">1자리</span></td><td><b>오후 3시</b><span class="sg few">3자리</span></td><td><small>수학 → 영어</small></td></tr>
+<tr><th>수</th><td><b>오후 2시</b><span class="sg ok">여유</span></td><td><b>오후 3시</b><span class="sg few">2자리</span></td><td><small>영어 → 수학</small></td></tr>
+<tr><th>목</th><td><b>오후 2시</b><span class="sg ok">여유</span></td><td><b>오후 3시</b><span class="sg few">3자리</span></td><td><small>영어 → 수학</small></td></tr>
+<tr><th>금</th><td><b>오후 2시</b><span class="sg ok">여유</span></td><td><b>오후 3시</b><span class="sg few">4자리</span></td><td><small>영어 → 수학</small></td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin:12px 0 0;font-size:.88rem;color:var(--ink)">화요일은 영어 오후 3시가 마감이라 수학을 먼저 하고 영어를 이어서 합니다. 수요일처럼 일찍 마치는 날은 영어를 오후 1시대로 당길 수도 있습니다.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <b>시간대별 남은 자리</b>
+      <h3 style="margin:18px 0 2px;font-size:1rem">영어</h3><div class="scroll"><table class="tot tot2"><thead><tr><th></th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th></tr></thead><tbody><tr><th>오후 2시</th><td><span class="sg ok">여유</span></td><td><span class="sg ok">여유</span></td><td><span class="sg ok">여유</span></td><td><span class="sg ok">여유</span></td><td><span class="sg ok">여유</span></td></tr><tr><th>오후 3시</th><td><span class="sg few">2자리</span></td><td><span class="sg full">마감</span></td><td><span class="sg ok">여유</span></td><td><span class="sg few">2자리</span></td><td><span class="sg few">1자리</span></td></tr><tr><th>오후 4시</th><td><span class="sg ok">여유</span></td><td><span class="sg few">1자리</span></td><td><span class="sg ok">여유</span></td><td><span class="sg ok">여유</span></td><td><span class="sg few">4자리</span></td></tr></tbody></table></div>
+      <h3 style="margin:18px 0 2px;font-size:1rem">수학</h3><div class="scroll"><table class="tot tot2"><thead><tr><th></th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th></tr></thead><tbody><tr><th>오후 2시</th><td><span class="sg ok">여유</span></td><td><span class="sg few">4자리</span></td><td><span class="sg few">1자리</span></td><td><span class="sg few">3자리</span></td><td><span class="sg few">3자리</span></td></tr><tr><th>오후 3시</th><td><span class="sg few">1자리</span></td><td><span class="sg few">3자리</span></td><td><span class="sg few">2자리</span></td><td><span class="sg few">3자리</span></td><td><span class="sg few">4자리</span></td></tr><tr><th>오후 4시</th><td><span class="sg few">4자리</span></td><td><span class="sg few">4자리</span></td><td><span class="sg ok">여유</span></td><td><span class="sg ok">여유</span></td><td><span class="sg few">3자리</span></td></tr></tbody></table></div>
+    </div>
+    <div class="note"><b>확인해 주세요</b> — 자리는 선생님 한 분당 초등 6명 기준이며, 등록 순서대로 채워집니다. 2월 반 편성과 새 학기 덕인초 4학년 시간표(요일별 5·6교시)에 따라 달라질 수 있어, 확정 시간은 시간표 담당 원장이 안내드립니다.</div>
+  </div>
+</section>
+
 <section class="alt">
   <div class="wrap">
-    <div class="no">04 — 수강료</div>
+    <div class="no">05 — 수강료</div>
     <h2>한 달 수강료</h2>
     <p class="lead">영어와 수학은 수업 시간과 수강료가 같습니다. 두 과목을 함께 들으시면 과목당 1만 원씩 줄어듭니다.</p>
     <div class="fee">
@@ -244,12 +281,13 @@ input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
       <div class="card"><small>수학 · 주 5회 60분</small><b>230,000원</b></div>
       <div class="card best"><small>영어 + 수학 함께</small><b>440,000원</b><small>과목당 220,000원</small></div>
     </div>
+    <p class="lead" style="margin:14px 0 0;font-size:.92rem">별도 — 원아워 프로그램 월 10,000원, 교재비.</p>
   </div>
 </section>
 
 <section class="adm">
   <div class="wrap">
-    <div class="no">05 — 입학 상담 절차</div>
+    <div class="no">06 — 입학 상담 절차</div>
     <h2>레벨테스트를 보고 상담합니다</h2>
     <p class="lead">영어와 수학 모두 레벨테스트를 먼저 봅니다. 멀리서 오시는 만큼 테스트와 상담을 같은 날 이어서 하실 수 있습니다.</p>
     <div class="flow">
@@ -257,13 +295,14 @@ input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
       <div><b>학생 레벨테스트</b><p>학생이 방문해 영어와 수학을 진단합니다.</p></div>
       <div><b>결과 상담</b><p>테스트가 끝난 뒤 바로 방문 상담을 하시거나, 다른 날 유선 상담을 선택하십니다.</p></div>
     </div>
+    <div class="flow" style="margin-top:14px;grid-template-columns:1fr"><div style="border-style:dashed"><b>오시는 길 · 본리점</b><p>대구 달서구 구마로9길 45, 2층 · 달서SK뷰 정문 앞 · 덕인초 도보 5분<br><a href="https://naver.me/5bC4yEXm" style="color:var(--gold);font-weight:700">네이버 지도 열기</a> · 전화 053-716-0927</p></div></div>
     <p class="lead" style="margin:18px 0 0">2월부터 바로 다닐 수 있는지는 원하시는 시간대의 자리에 따라 달라집니다. 신청서에 희망 시간을 적어 주시면 확인해서 알려드립니다.</p>
   </div>
 </section>
 
 <section class="apply alt">
   <div class="wrap">
-    <div class="no">06 — 상담신청서</div>
+    <div class="no">07 — 상담신청서</div>
     <h2>레벨테스트와 상담 예약</h2>
     <p class="lead">가능한 시간을 골라 보내 주시면 원장이 확인한 뒤 확정 문자를 드립니다.</p>
     <form class="card" id="f" novalidate>
@@ -289,7 +328,8 @@ input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
         <p class="hint" id="chint"></p></fieldset>
       <fieldset class="fld"><legend>희망 수업 시작 시간</legend>
         <div class="slots">
-          <label><input type="radio" name="time" value="하교 후 바로 (오후 3시)"><span>하교 후 바로 (3시)</span></label>
+          <label><input type="radio" name="time" value="하교 후 바로 (위 표대로)"><span>하교 후 바로</span></label>
+          <label><input type="radio" name="time" value="오후 3시"><span>오후 3시</span></label>
           <label><input type="radio" name="time" value="오후 4시"><span>오후 4시</span></label>
           <label><input type="radio" name="time" value="오후 5시 이후"><span>오후 5시 이후</span></label>
         </div></fieldset>
