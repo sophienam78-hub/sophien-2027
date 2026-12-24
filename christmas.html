@@ -76,6 +76,9 @@ ol.num b,ul.check b{font-weight:700}
 .shot div{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px}
 .shot span{display:block;font-size:.9rem;font-weight:700;color:var(--green)}
 .shot b{display:block;font-size:1.12rem;font-weight:900;color:var(--navy);margin-top:2px}
+.poster{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.poster img{flex:0 0 auto;width:220px;height:auto;border-radius:12px;border:1px solid var(--line)}
+.poster .pt{flex:999 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px}
 .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .file{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .thumbs{display:flex;gap:10px;justify-content:center;background:var(--cream);border-radius:12px;padding:14px}
@@ -106,7 +109,7 @@ footer b i{font-style:normal;color:#FFD35A}
 </div></div>
 
 <nav aria-label="매뉴얼 목차"><div class="wrap">
-<a href="#flow">수업 순서</a><a href="#prep">수업 전 준비</a><a href="#write">편지 쓰기 지도</a><a href="#grade">학년별 지도</a><a href="#name">이름 영어 변환기</a><a href="#rules">지도 원칙</a><a href="#photo">사진·영상</a><a href="#gift">선물·결석 학생</a><a href="#files">자료 다운로드</a>
+<a href="#flow">수업 순서</a><a href="#prep">수업 전 준비</a><a href="#write">편지 쓰기 지도</a><a href="#grade">학년별 지도</a><a href="#name">이름 영어 변환기</a><a href="#rules">지도 원칙</a><a href="#photo">사진·영상</a><a href="#gift">선물·결석 학생</a><a href="#poster">방학 포스터</a><a href="#files">자료 다운로드</a>
 </div></nav>
 
 <main class="wrap">
@@ -214,9 +217,28 @@ footer b i{font-style:normal;color:#FFD35A}
 </ol></div>
 </section>
 
+<section id="poster">
+<h2>겨울방학 안내 포스터</h2>
+<p class="h2sub">학생에게 나눠 주고, 게시판에도 붙여 주세요.</p>
+<div class="card poster">
+<img src="winter-poster-thumb.jpg" alt="소피앤 겨울방학 안내 포스터 미리보기" width="512" height="768" loading="lazy">
+<div class="pt">
+<ol class="num">
+<li><b>A4로 모두 출력</b>해서 학생에게 개별 전달합니다.</li>
+<li><b>A3로 출력</b>해서 각 교실 복도 게시판에 부착합니다.</li>
+</ol>
+<div class="cta" style="margin-top:0">
+<a class="btn btn-g" href="winter-poster-a4.pdf" download="소피앤 겨울방학 안내 포스터 A4.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>A4 PDF 받기</a>
+<a class="btn btn-g" href="winter-poster-a3.pdf" download="소피앤 겨울방학 안내 포스터 A3.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>A3 PDF 받기</a>
+<a class="btn" style="border-color:var(--green);color:var(--green)" href="winter-poster.png" download="소피앤 겨울방학 안내 포스터.png">이미지 받기</a>
+</div>
+</div>
+</div>
+</section>
+
 <section id="files">
 <h2>자료 다운로드</h2>
-<p class="h2sub">두 파일 모두 A4 크기 PDF입니다.</p>
+<p class="h2sub">편지 쓰기 자료입니다. 두 파일 모두 A4 크기 PDF입니다.</p>
 <div class="dl">
 <div class="file">
 <div class="thumbs"><img src="christmas-thumb-letter.png" alt="소피앤 크리스마스 편지지 미리보기" width="413" height="585" loading="lazy"></div>
