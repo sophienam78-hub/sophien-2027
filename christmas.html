@@ -22,6 +22,13 @@ a{color:var(--green)}
 h1{margin:0;font-size:clamp(1.8rem,6vw,2.9rem);line-height:1.25;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
 .lead{font-size:clamp(1rem,2.6vw,1.15rem);margin:14px 0 0;color:#FFECEC;max-width:34em}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+body.g-elem .only-mid,body.g-mid .only-elem{display:none!important}
+.pick{background:var(--navy);padding:12px 0}
+.pick .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pick span{color:#DCE4F2;font-weight:700;font-size:.95rem;margin-right:4px}
+.pick button{font:inherit;font-weight:900;font-size:1.05rem;min-height:48px;padding:8px 26px;border-radius:999px;border:2px solid #FFD35A;background:transparent;color:#FFD35A;cursor:pointer}
+.pick button[aria-pressed="true"]{background:#FFD35A;color:var(--navy)}
+.pick button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .dlg{margin-top:20px}
 .dll{margin:0;font-weight:900;color:#FFD35A;font-size:.95rem}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent}
@@ -80,7 +87,7 @@ ol.num b,ul.check b{font-weight:700}
 .shot b{display:block;font-size:1.12rem;font-weight:900;color:var(--navy);margin-top:2px}
 .hwbox{background:#FFF4C2;border:3px solid var(--red);border-radius:18px;padding:18px 18px 20px;margin-bottom:14px}
 .hwbox .hwt{display:inline-block;background:var(--red);color:#fff;font-weight:900;border-radius:999px;padding:4px 16px;margin:0 0 12px}
-.hwgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hwgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .hwgrid div{background:#fff;border-radius:14px;padding:14px 16px}
 .hwgrid span{display:block;font-weight:900;color:var(--green);font-size:1rem}
 .hwgrid b{display:block;font-size:1.35rem;font-weight:900;color:var(--navy);line-height:1.35;margin-top:2px}
@@ -136,21 +143,25 @@ footer b i{font-style:normal;color:#FFD35A}
 @media (max-width:720px){.flow,.grades,.rules,.dl,.out,.shot,.who,.hwgrid{grid-template-columns:minmax(0,1fr)}.hero img{width:150px}.tb{min-width:0;font-size:.9rem}.tb th,.tb td{padding:10px 8px}.tb tbody th{white-space:normal}.thumbs img{height:180px}}
 </style>
 </head>
-<body>
+<body class="g-elem">
+
+<div class="pick"><div class="wrap" role="group" aria-label="부서 선택"><span>어느 부서 수업인가요?</span><button type="button" id="pick-elem" aria-pressed="true">초등부</button><button type="button" id="pick-mid" aria-pressed="false">중등부</button></div></div>
 
 <div class="hero"><div class="wrap hero-in">
 <div class="hero-txt">
 <p class="brand">SOPHIE <b>N</b> ENGLISH</p>
-<p class="eyebrow">초등부 · 중등부 · 선생님용</p>
+<p class="eyebrow only-elem">초등부 · 선생님용</p><p class="eyebrow only-mid">중등부 · 선생님용</p>
 <h1>크리스마스 스페셜클래스 수업 매뉴얼</h1>
 <p class="lead">단어·숙제 검사, 원아워 크리스마스 과제, 편지쓰기 또는 클래스카드 배틀, 선물 전달과 사진 순서로 진행하는 60분 수업입니다. 인쇄 자료는 이 페이지에서 바로 받으세요.</p>
-<div class="dlg">
+<div class="dlg only-elem">
 <p class="dll">초등부 자료 받기</p>
 <div class="cta" style="margin-top:6px">
 <a class="btn btn-w" href="christmas-letter-paper.pdf" download="소피앤 크리스마스 편지지.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>초등부 편지지</a>
 <a class="btn btn-o" href="christmas-card-guide.pdf" download="소피앤 크리스마스 따라 쓰기 가이드 앞뒤.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>초등부 가이드</a>
 </div>
-<p class="dll" style="margin-top:14px">중등부 자료 받기</p>
+</div>
+<div class="dlg only-mid">
+<p class="dll">중등부 자료 받기</p>
 <div class="cta" style="margin-top:6px">
 <a class="btn btn-w" href="christmas-letter-paper-middle.pdf" download="소피앤 중등부 크리스마스 편지지.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>중등부 편지지</a>
 <a class="btn btn-o" href="christmas-middle-guide.pdf" download="소피앤 중등부 영어 편지 쓰기 가이드 앞뒤.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>중등부 가이드</a>
@@ -161,7 +172,7 @@ footer b i{font-style:normal;color:#FFD35A}
 </div></div>
 
 <nav aria-label="매뉴얼 목차"><div class="wrap">
-<a href="#flow">수업 순서</a><a href="#check">체크리스트</a><a href="#carol">캐롤·소피앤 노래</a><a href="#level">레벨별 원아워 과제</a><a href="#write">편지쓰기 진행</a><a href="#grade">학년별 조정</a><a href="#battle">클래스카드 배틀</a><a href="#middle">중등부</a><a href="#name">이름 영어 변환기</a><a href="#photo">사진·영상</a><a href="#gift">선물·결석 학생</a><a href="#hw">숙제·방학</a><a href="#poster">방학 포스터</a><a href="#files">초등부 자료 받기</a><a href="#files-mid">중등부 자료 받기</a>
+<a href="#flow">수업 순서</a><a href="#check">체크리스트</a><a href="#carol">캐롤·소피앤 노래</a><a href="#level">레벨별 원아워 과제</a><a class="only-elem" href="#write">편지쓰기 진행</a><a class="only-elem" href="#grade">학년별 조정</a><a class="only-mid" href="#middle">원아워 · 카드 쓰기</a><a href="#battle">클래스카드 배틀</a><a href="#name">이름 영어 변환기</a><a href="#photo">사진·영상</a><a href="#gift">선물·결석 학생</a><a href="#hw">숙제·방학</a><a href="#poster">방학 포스터</a><a class="only-elem" href="#files">자료 받기</a><a class="only-mid" href="#files-mid">자료 받기</a>
 </div></nav>
 
 <main class="wrap">
@@ -169,11 +180,11 @@ footer b i{font-style:normal;color:#FFD35A}
 <section id="flow">
 <h2>수업 순서 (60분)</h2>
 <p class="h2sub">단어·숙제 검사 15분, 원아워 20분, 편지쓰기 또는 클래스카드 배틀 20분, 마무리 5분으로 진행합니다.</p>
-<div class="tw"><table class="tb"><thead><tr><th scope="col">시간</th><th scope="col">내용</th><th scope="col">선생님 역할</th></tr></thead><tbody><tr><th scope="row">0~15분</th><td>단어 시험, 숙제 검사</td><td>평소대로 검사, 캐롤 틀어 두기</td></tr><tr><th scope="row">15~35분</th><td>원아워 크리스마스 과제 (단계별 캐롤·영화)</td><td>로그인 확인, 돌아다니며 더빙 듣고 칭찬</td></tr><tr><th scope="row">35~55분</th><td><b>편지쓰기 또는 클래스카드 배틀</b> 중 하나 (반별로 선택)</td><td>고른 활동의 진행 순서대로 (<a href="#write">편지쓰기</a> · <a href="#battle">배틀</a>)</td></tr><tr><th scope="row">55~60분</th><td>마지막 검사, 선물 전달, 사진</td><td>편지 든 개인컷, 포토존 단체컷</td></tr></tbody></table></div>
+<div class="tw"><table class="tb"><thead><tr><th scope="col">시간</th><th scope="col">내용</th><th scope="col">선생님 역할</th></tr></thead><tbody><tr><th scope="row">0~15분</th><td>단어 시험, 숙제 검사</td><td>평소대로 검사, 캐롤 틀어 두기</td></tr><tr><th scope="row">15~35분</th><td>원아워 크리스마스 과제 (단계별 캐롤·영화)</td><td>로그인 확인, 돌아다니며 더빙 듣고 칭찬</td></tr><tr><th scope="row">35~55분</th><td><b>편지쓰기 또는 클래스카드 배틀</b> 중 하나 (반별로 선택)</td><td>고른 활동의 진행 순서대로 (<a class="only-elem" href="#write">편지쓰기</a><a class="only-mid" href="#middle">카드 쓰기</a> · <a href="#battle">배틀</a>)</td></tr><tr><th scope="row">55~60분</th><td>마지막 검사, 선물 전달, 사진</td><td>편지 든 개인컷, 포토존 단체컷</td></tr></tbody></table></div>
 <ul class="notes">
 <li>원아워 과제는 1~8단계에 오늘 날짜로 하나씩 들어가 있습니다.</li>
 <li>원아워는 반 상황에 따라 20~25분 안에서 조정합니다.</li>
-<li>중등부(7·8단계)도 같은 순서입니다. 원아워 과제와 카드 쓰기 방법은 <a href="#middle">중등부</a>에 따로 있습니다.</li>
+<li class="only-mid">중등부(7·8단계) 원아워 과제와 카드 쓰기 방법은 <a href="#middle">원아워 · 카드 쓰기</a>에 있습니다.</li>
 </ul>
 </section>
 
@@ -204,7 +215,7 @@ footer b i{font-style:normal;color:#FFD35A}
 <section id="level">
 <h2>원아워 레벨별 크리스마스 과제</h2>
 <p class="h2sub">12월 24일 날짜로 들어가 있는 <span class="eg">[크리스마스]</span> 과제입니다. 원아워 과제관리 화면에서 확인한 내용입니다.</p>
-<div class="tw"><table class="tb"><thead><tr><th scope="col">레벨</th><th scope="col">과제</th><th scope="col">분량</th><th scope="col">학습 세팅</th></tr></thead><tbody><tr><th scope="row">1단계 Root 파닉스</th><td><span class="eg">Reindeer Pokey</span></td><td>단어 17개 · 문장 12개</td><td>콘텐츠 시청 → 단어 고르기 → 더빙(하) → 동시통역(하)</td></tr><tr><th scope="row">2-0단계 Bud 파닉스</th><td><span class="eg">Reindeer Pokey</span></td><td>단어 17개 · 문장 12개</td><td>콘텐츠 시청 → 단어 고르기 → 어순배열(하) → 더빙(하) → 더빙(중) → 동시통역(하) → 동시통역(중)</td></tr><tr><th scope="row">2-1단계 파닉스 리딩</th><td><span class="eg">Reindeer Pokey</span></td><td>단어 17개 · 문장 12개</td><td>콘텐츠 시청 → 단어 고르기 → 어순배열(하) → 더빙(하) → 더빙(중) → 동시통역(하) → 동시통역(중)</td></tr><tr><th scope="row">3단계 Growth</th><td><span class="eg">Jingle Bells</span></td><td>단어 26개 · 문장 12개</td><td>콘텐츠 시청 → 단어 고르기 → 어순배열(하) → 더빙(하) → 더빙(중) → 동시통역(하) → 동시통역(중)</td></tr><tr><th scope="row">4단계 Boost</th><td><span class="eg">Rudolph the Red Nosed Reindeer</span></td><td>단어 9개 · 문장 7개</td><td>콘텐츠 시청 → 단어 고르기 → 어순배열(하) → 더빙(하) → 동시통역(하)</td></tr><tr><th scope="row">5단계 Bloom</th><td><span class="eg">Santa Claus Is Coming to Town</span></td><td>단어 11개 · 문장 11개</td><td>콘텐츠 시청 → 단어 고르기 → 어순배열(중) → 더빙(중) → 동시통역(하)</td></tr><tr><th scope="row">6단계 Fruit</th><td><span class="eg">The Christmas Chronicles</span></td><td>단어 24개 · 문장 31개</td><td>콘텐츠 시청 → 단어 고르기 → 어순배열(중) → 더빙(중) → 동시통역(하)</td></tr><tr><th scope="row">7단계 Harvest (중등)</th><td><span class="eg">Red One</span></td><td>단어 17개 · 문장 12개</td><td>콘텐츠 시청 → 단어 고르기 → 더빙(하) → 동시통역(하)</td></tr><tr><th scope="row">8단계 Master (중등)</th><td><span class="eg">Red One</span></td><td>단어 17개 · 문장 12개</td><td>콘텐츠 시청 → 단어 고르기 → 더빙(하) → 동시통역(하)</td></tr></tbody></table></div>
+<div class="tw"><table class="tb"><thead><tr><th scope="col">레벨</th><th scope="col">과제</th><th scope="col">분량</th><th scope="col">학습 세팅</th></tr></thead><tbody><tr class="only-elem"><th scope="row">1단계 Root 파닉스</th><td><span class="eg">Reindeer Pokey</span></td><td>단어 17개 · 문장 12개</td><td>콘텐츠 시청 → 단어 고르기 → 더빙(하) → 동시통역(하)</td></tr><tr class="only-elem"><th scope="row">2-0단계 Bud 파닉스</th><td><span class="eg">Reindeer Pokey</span></td><td>단어 17개 · 문장 12개</td><td>콘텐츠 시청 → 단어 고르기 → 어순배열(하) → 더빙(하) → 더빙(중) → 동시통역(하) → 동시통역(중)</td></tr><tr class="only-elem"><th scope="row">2-1단계 파닉스 리딩</th><td><span class="eg">Reindeer Pokey</span></td><td>단어 17개 · 문장 12개</td><td>콘텐츠 시청 → 단어 고르기 → 어순배열(하) → 더빙(하) → 더빙(중) → 동시통역(하) → 동시통역(중)</td></tr><tr class="only-elem"><th scope="row">3단계 Growth</th><td><span class="eg">Jingle Bells</span></td><td>단어 26개 · 문장 12개</td><td>콘텐츠 시청 → 단어 고르기 → 어순배열(하) → 더빙(하) → 더빙(중) → 동시통역(하) → 동시통역(중)</td></tr><tr class="only-elem"><th scope="row">4단계 Boost</th><td><span class="eg">Rudolph the Red Nosed Reindeer</span></td><td>단어 9개 · 문장 7개</td><td>콘텐츠 시청 → 단어 고르기 → 어순배열(하) → 더빙(하) → 동시통역(하)</td></tr><tr class="only-elem"><th scope="row">5단계 Bloom</th><td><span class="eg">Santa Claus Is Coming to Town</span></td><td>단어 11개 · 문장 11개</td><td>콘텐츠 시청 → 단어 고르기 → 어순배열(중) → 더빙(중) → 동시통역(하)</td></tr><tr class="only-elem"><th scope="row">6단계 Fruit</th><td><span class="eg">The Christmas Chronicles</span></td><td>단어 24개 · 문장 31개</td><td>콘텐츠 시청 → 단어 고르기 → 어순배열(중) → 더빙(중) → 동시통역(하)</td></tr><tr class="only-mid"><th scope="row">7단계 Harvest (중등)</th><td><span class="eg">Red One</span></td><td>단어 17개 · 문장 12개</td><td>콘텐츠 시청 → 단어 고르기 → 더빙(하) → 동시통역(하)</td></tr><tr class="only-mid"><th scope="row">8단계 Master (중등)</th><td><span class="eg">Red One</span></td><td>단어 17개 · 문장 12개</td><td>콘텐츠 시청 → 단어 고르기 → 더빙(하) → 동시통역(하)</td></tr></tbody></table></div>
 <ul class="notes">
 <li>학생이 힘들어하면 <b>어순배열, 더빙(중), 동시통역(중)은 건너뛰어도 됩니다.</b> 1단계와 7·8단계는 이미 빼 두었습니다.</li>
 <li>4단계와 5단계는 과제를 하나로 정리했습니다.</li>
@@ -234,7 +245,7 @@ footer b i{font-style:normal;color:#FFD35A}
 </div>
 </section>
 
-<section id="write">
+<section id="write" class="only-elem">
 <h2>편지쓰기 20분 진행</h2>
 <p class="h2sub">편지지 1장과 따라 쓰기 가이드 1장을 학생마다 나눠 주고, 예시 편지를 보고 편지지에 옮겨 쓰게 합니다.</p>
 <div class="tw"><table class="tb"><thead><tr><th scope="col">시간</th><th scope="col">학생 활동</th><th scope="col">선생님 역할</th></tr></thead><tbody><tr><th scope="row">0~2분</th><td>편지지와 가이드 받기, 받는 사람 고르기 (부모님, 선생님 중 1명)</td><td>고른 사람에 동그라미 치게 하기</td></tr><tr><th scope="row">2~5분</th><td>고른 예시 편지를 선생님과 소리 내어 읽고 뜻 확인하기</td><td>한 줄씩 읽어 주고 따라 읽히기</td></tr><tr><th scope="row">5~7분</th><td>빈칸에 넣을 이름과 쓸 문장 정하기</td><td>영어 이름 철자 확인해 주기</td></tr><tr><th scope="row">7~17분</th><td>편지지에 <span class="eg">Dear</span>부터 <span class="eg">From</span>까지 옮겨 쓰기</td><td>돌아다니며 철자와 띄어쓰기 봐 주기</td></tr><tr><th scope="row">17~20분</th><td>짝에게 내 편지 소리 내어 읽어 주기</td><td>잘 읽은 학생 칭찬, 쓰는 모습 사진 찍기</td></tr></tbody></table></div>
@@ -244,7 +255,7 @@ footer b i{font-style:normal;color:#FFD35A}
 </ul>
 </section>
 
-<section id="grade">
+<section id="grade" class="only-elem">
 <h2>학년별 조정</h2>
 <p class="h2sub">가이드의 번호는 학년 수준에 맞춰져 있습니다. 학생이 원하면 다른 번호를 골라도 됩니다.</p>
 <div class="grades">
@@ -273,9 +284,9 @@ footer b i{font-style:normal;color:#FFD35A}
 </ul>
 </section>
 
-<section id="middle">
+<section id="middle" class="only-mid">
 <h2>중등부 (7·8단계) 진행</h2>
-<p class="h2sub">수업 순서는 초등부와 같습니다. 원아워는 <span class="eg">Red One</span>, 원아워 후에는 영어 카드 쓰기 또는 <a href="#battle">클래스카드 배틀</a> 중 하나입니다.</p>
+<p class="h2sub">원아워는 <span class="eg">Red One</span>, 원아워 후에는 영어 카드 쓰기 또는 <a href="#battle">클래스카드 배틀</a> 중 하나입니다.</p>
 <div class="card">
 <h3 class="h3">원아워 Red One (20분)</h3>
 <ul class="notes" style="margin-top:6px">
@@ -355,8 +366,8 @@ footer b i{font-style:normal;color:#FFD35A}
 <div class="hwbox">
 <p class="hwt">오늘 (12/24) 숙제</p>
 <div class="hwgrid">
-<div><span>초등부</span><b><mark>원아워 O</mark> + <mark>클카 숙제</mark></b><span style="color:var(--sub);font-weight:700;margin-top:4px">클카는 1월 4일 단어시험 치는 차시 · 단어장 숙제가 있는 학생은 클카 후 단어장 숙제까지</span></div>
-<div><span>중등부</span><b><mark>지면 숙제 6쪽</mark> + <mark>원아워 O</mark> + <mark>클카 숙제</mark></b><span style="color:var(--sub);font-weight:700;margin-top:4px">클카는 1월 4일 단어시험 치는 차시 · 단어장 숙제가 있는 학생은 클카 후 단어장 숙제까지</span></div>
+<div class="only-elem"><span>초등부</span><b><mark>원아워 O</mark> + <mark>클카 숙제</mark></b><span style="color:var(--sub);font-weight:700;margin-top:4px">클카는 1월 4일 단어시험 치는 차시 · 단어장 숙제가 있는 학생은 클카 후 단어장 숙제까지</span></div>
+<div class="only-mid"><span>중등부</span><b><mark>지면 숙제 6쪽</mark> + <mark>원아워 O</mark> + <mark>클카 숙제</mark></b><span style="color:var(--sub);font-weight:700;margin-top:4px">클카는 1월 4일 단어시험 치는 차시 · 단어장 숙제가 있는 학생은 클카 후 단어장 숙제까지</span></div>
 </div>
 </div>
 <div class="shot shot2">
@@ -390,7 +401,7 @@ footer b i{font-style:normal;color:#FFD35A}
 </div>
 </section>
 
-<section id="files">
+<section id="files" class="only-elem">
 <h2>초등부 편지지 · 가이드 받기</h2>
 <p class="h2sub">초등부(1~6단계) 편지 쓰기 자료입니다. 모두 A4 크기 PDF입니다.</p>
 <div class="dl">
@@ -409,7 +420,7 @@ footer b i{font-style:normal;color:#FFD35A}
 </div>
 </section>
 
-<section id="files-mid">
+<section id="files-mid" class="only-mid">
 <h2>중등부 편지지 · 가이드 받기</h2>
 <p class="h2sub">중등부(7·8단계) 편지 쓰기 자료입니다. 모두 A4 크기 PDF입니다.</p>
 <div class="dl">
@@ -476,6 +487,15 @@ function fallback(){if(navigator.clipboard&&navigator.clipboard.writeText){navig
 if(navigator.share){navigator.share({text:text}).then(function(){msg.textContent='공유 창을 열었습니다. 원장 개별톡으로 보냈는지 확인해 주세요.';},function(){fallback();});}else{fallback();}
 });
 paint();
+})();
+</script>
+<script>
+(function(){
+var K='sophien-xmas-2026-group',b=document.body,be=document.getElementById('pick-elem'),bm=document.getElementById('pick-mid');
+function set(g,keep){b.classList.toggle('g-mid',g==='mid');b.classList.toggle('g-elem',g!=='mid');be.setAttribute('aria-pressed',String(g!=='mid'));bm.setAttribute('aria-pressed',String(g==='mid'));document.title=(g==='mid'?'중등부':'초등부')+' 크리스마스 스페셜클래스 수업 매뉴얼 | 소피앤영어학원';if(keep){try{localStorage.setItem(K,g)}catch(e){}}}
+var q=(location.search.match(/[?&]g=(elem|mid)/)||[])[1],saved=null;try{saved=localStorage.getItem(K)}catch(e){}
+set(q||saved||'elem',!!q);
+be.addEventListener('click',function(){set('elem',true)});bm.addEventListener('click',function(){set('mid',true)});
 })();
 </script>
 </body></html>
