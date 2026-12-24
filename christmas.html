@@ -22,6 +22,8 @@ a{color:var(--green)}
 h1{margin:0;font-size:clamp(1.8rem,6vw,2.9rem);line-height:1.25;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
 .lead{font-size:clamp(1rem,2.6vw,1.15rem);margin:14px 0 0;color:#FFECEC;max-width:34em}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dlg{margin-top:20px}
+.dll{margin:0;font-weight:900;color:#FFD35A;font-size:.95rem}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent}
 .btn svg{width:20px;height:20px;flex:none}
 .btn-w{background:#fff;color:var(--red)}
@@ -142,16 +144,24 @@ footer b i{font-style:normal;color:#FFD35A}
 <p class="eyebrow">초등부 · 중등부 · 선생님용</p>
 <h1>크리스마스 스페셜클래스 수업 매뉴얼</h1>
 <p class="lead">단어·숙제 검사, 원아워 크리스마스 과제, 편지쓰기 또는 클래스카드 배틀, 선물 전달과 사진 순서로 진행하는 60분 수업입니다. 인쇄 자료는 이 페이지에서 바로 받으세요.</p>
-<div class="cta">
-<a class="btn btn-w" href="christmas-letter-paper.pdf" download="소피앤 크리스마스 편지지.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>편지지 PDF</a>
-<a class="btn btn-o" href="christmas-card-guide.pdf" download="소피앤 크리스마스 따라 쓰기 가이드 앞뒤.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>따라 쓰기 가이드 PDF</a>
+<div class="dlg">
+<p class="dll">초등부 자료 받기</p>
+<div class="cta" style="margin-top:6px">
+<a class="btn btn-w" href="christmas-letter-paper.pdf" download="소피앤 크리스마스 편지지.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>초등부 편지지</a>
+<a class="btn btn-o" href="christmas-card-guide.pdf" download="소피앤 크리스마스 따라 쓰기 가이드 앞뒤.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>초등부 가이드</a>
+</div>
+<p class="dll" style="margin-top:14px">중등부 자료 받기</p>
+<div class="cta" style="margin-top:6px">
+<a class="btn btn-w" href="christmas-letter-paper-middle.pdf" download="소피앤 중등부 크리스마스 편지지.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>중등부 편지지</a>
+<a class="btn btn-o" href="christmas-middle-guide.pdf" download="소피앤 중등부 영어 편지 쓰기 가이드 앞뒤.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>중등부 가이드</a>
+</div>
 </div>
 </div>
 <img src="christmas-director.jpg" alt="산타 옷을 입은 남임경 대표원장" width="310" height="526">
 </div></div>
 
 <nav aria-label="매뉴얼 목차"><div class="wrap">
-<a href="#flow">수업 순서</a><a href="#check">체크리스트</a><a href="#carol">캐롤·소피앤 노래</a><a href="#level">레벨별 원아워 과제</a><a href="#write">편지쓰기 진행</a><a href="#grade">학년별 조정</a><a href="#battle">클래스카드 배틀</a><a href="#middle">중등부</a><a href="#name">이름 영어 변환기</a><a href="#photo">사진·영상</a><a href="#gift">선물·결석 학생</a><a href="#hw">숙제·방학</a><a href="#poster">방학 포스터</a><a href="#files">자료 다운로드</a>
+<a href="#flow">수업 순서</a><a href="#check">체크리스트</a><a href="#carol">캐롤·소피앤 노래</a><a href="#level">레벨별 원아워 과제</a><a href="#write">편지쓰기 진행</a><a href="#grade">학년별 조정</a><a href="#battle">클래스카드 배틀</a><a href="#middle">중등부</a><a href="#name">이름 영어 변환기</a><a href="#photo">사진·영상</a><a href="#gift">선물·결석 학생</a><a href="#hw">숙제·방학</a><a href="#poster">방학 포스터</a><a href="#files">초등부 자료 받기</a><a href="#files-mid">중등부 자료 받기</a>
 </div></nav>
 
 <main class="wrap">
@@ -381,9 +391,8 @@ footer b i{font-style:normal;color:#FFD35A}
 </section>
 
 <section id="files">
-<h2>자료 다운로드</h2>
-<p class="h2sub">편지 쓰기 자료입니다. 모두 A4 크기 PDF입니다.</p>
-<h3 class="h3" style="margin-bottom:10px">초등부</h3>
+<h2>초등부 편지지 · 가이드 받기</h2>
+<p class="h2sub">초등부(1~6단계) 편지 쓰기 자료입니다. 모두 A4 크기 PDF입니다.</p>
 <div class="dl">
 <div class="file">
 <div class="thumbs"><img src="christmas-thumb-letter.png" alt="소피앤 크리스마스 편지지 미리보기" width="413" height="585" loading="lazy"></div>
@@ -398,7 +407,11 @@ footer b i{font-style:normal;color:#FFD35A}
 <a class="btn btn-g" href="christmas-card-guide.pdf" download="소피앤 크리스마스 따라 쓰기 가이드 앞뒤.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>가이드 PDF 받기</a>
 </div>
 </div>
-<h3 class="h3" style="margin:22px 0 10px">중등부</h3>
+</section>
+
+<section id="files-mid">
+<h2>중등부 편지지 · 가이드 받기</h2>
+<p class="h2sub">중등부(7·8단계) 편지 쓰기 자료입니다. 모두 A4 크기 PDF입니다.</p>
 <div class="dl">
 <div class="file">
 <div class="thumbs"><img src="christmas-thumb-middle-letter.png" alt="소피앤 중등부 크리스마스 편지지 미리보기" width="413" height="585" loading="lazy"></div>
