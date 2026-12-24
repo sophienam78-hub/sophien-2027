@@ -90,6 +90,29 @@ ol.num b,ul.check b{font-weight:700}
 details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:44px;display:flex;align-items:center}
 details .tw{margin-top:8px;border-radius:12px}
 .ox{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem}.ox.o{color:var(--green)}.ox.x{color:var(--red)}
+.yt{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.yt li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.yt a{flex:1 1 200px;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:6px 12px;border-radius:10px;background:var(--tint);text-decoration:none;color:var(--navy)}
+.yt a:hover{background:#FFE6B3}
+.yt a b{font-family:'Nunito','Noto Sans KR',sans-serif;font-weight:800}
+.yt a span{font-size:.86rem;color:var(--sub)}
+.tag{font-size:.8rem;font-weight:700;color:#fff;background:var(--green);border-radius:999px;padding:2px 10px}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:6px}
+.who label{display:flex;flex-direction:column;gap:4px;font-weight:700;color:var(--navy);font-size:.93rem}
+.who input{min-height:46px;font:inherit;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.who input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.ckh{margin:18px 0 8px}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck label{display:flex;gap:12px;align-items:flex-start;padding:10px 10px;border-radius:10px;cursor:pointer;min-height:44px}
+.ck label:hover{background:var(--cream)}
+.ck input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--green)}
+.ck input:checked+span{color:var(--sub);text-decoration:line-through;text-decoration-color:#B9A88C}
+.prog{display:flex;align-items:center;gap:12px;margin-top:18px}
+.bar{flex:1;height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:999px}
+.prog b{font-family:'Nunito',sans-serif;font-weight:900;color:var(--navy);white-space:nowrap}
+button.btn{font-family:inherit;cursor:pointer}
+button.btn:disabled{background:#C9C2B4;color:#fff;cursor:not-allowed}
 .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .file{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .thumbs{display:flex;gap:10px;justify-content:center;background:var(--cream);border-radius:12px;padding:14px}
@@ -100,7 +123,7 @@ details .tw{margin-top:8px;border-radius:12px}
 footer{margin-top:44px;background:var(--navy);color:#DCE4F2;padding:22px 0;font-size:.92rem}
 footer b{font-family:'Nunito',sans-serif;font-weight:900;color:#fff}
 footer b i{font-style:normal;color:#FFD35A}
-@media (max-width:720px){.flow,.grades,.rules,.dl,.out,.shot{grid-template-columns:minmax(0,1fr)}.hero img{width:150px}.tb{min-width:0;font-size:.9rem}.tb th,.tb td{padding:10px 8px}.tb tbody th{white-space:normal}.thumbs img{height:180px}}
+@media (max-width:720px){.flow,.grades,.rules,.dl,.out,.shot,.who{grid-template-columns:minmax(0,1fr)}.hero img{width:150px}.tb{min-width:0;font-size:.9rem}.tb th,.tb td{padding:10px 8px}.tb tbody th{white-space:normal}.thumbs img{height:180px}}
 </style>
 </head>
 <body>
@@ -120,7 +143,7 @@ footer b i{font-style:normal;color:#FFD35A}
 </div></div>
 
 <nav aria-label="매뉴얼 목차"><div class="wrap">
-<a href="#flow">수업 순서</a><a href="#level">레벨별 원아워 과제</a><a href="#prep">수업 전 준비</a><a href="#write">편지쓰기 진행</a><a href="#grade">학년별 조정</a><a href="#name">이름 영어 변환기</a><a href="#photo">사진·영상</a><a href="#extra">OX퀴즈·워크시트</a><a href="#gift">선물·결석 학생</a><a href="#hw">숙제·방학</a><a href="#poster">방학 포스터</a><a href="#files">자료 다운로드</a>
+<a href="#flow">수업 순서</a><a href="#check">체크리스트</a><a href="#carol">캐롤·소피앤 노래</a><a href="#level">레벨별 원아워 과제</a><a href="#write">편지쓰기 진행</a><a href="#grade">학년별 조정</a><a href="#name">이름 영어 변환기</a><a href="#photo">사진·영상</a><a href="#extra">OX퀴즈·워크시트</a><a href="#gift">선물·결석 학생</a><a href="#hw">숙제·방학</a><a href="#poster">방학 포스터</a><a href="#files">자료 다운로드</a>
 </div></nav>
 
 <main class="wrap">
@@ -136,6 +159,30 @@ footer b i{font-style:normal;color:#FFD35A}
 </ul>
 </section>
 
+<section id="carol">
+<h2>틀어 둘 캐롤 · 소피앤 노래</h2>
+<p class="h2sub">단어 시험·숙제 검사 시간에 틀어 두세요. 유튜브 링크는 새 창에서 열립니다.</p>
+<div class="dl">
+<div class="card">
+<h3 class="h3">길게 틀어 두기</h3>
+<ul class="yt">
+<li><a href="https://www.youtube.com/watch?v=-3AsLwDYFKs" target="_blank" rel="noopener"><b>Top 20 Kids Christmas Songs</b><span>Super Simple Songs · 51분</span></a></li><li><a href="https://www.youtube.com/watch?v=-92GYYTkKbM" target="_blank" rel="noopener"><b>Jingle Bells + More</b><span>Super Simple Songs · 34분</span></a></li><li><a href="https://www.youtube.com/watch?v=eKj6LFl4mLo" target="_blank" rel="noopener"><b>1 Hour of Christmas Songs for Kids</b><span>Super Simple Songs · 1시간 12분</span></a></li>
+</ul>
+</div>
+<div class="card">
+<h3 class="h3">한 곡씩</h3>
+<ul class="yt">
+<li><a href="https://www.youtube.com/watch?v=4YBGRGBj7_w" target="_blank" rel="noopener"><b>Jingle Bells</b><span>Super Simple Songs · 2분 36초</span></a><span class="tag">3단계 과제곡</span></li><li><a href="https://www.youtube.com/watch?v=hNkvV4PR-q0" target="_blank" rel="noopener"><b>We Wish You A Merry Christmas</b><span>Super Simple Songs · 2분</span></a></li><li><a href="https://www.youtube.com/watch?v=atVSapVNr18" target="_blank" rel="noopener"><b>Reindeer Pokey</b><span>Jack Hartmann · 2분 10초</span></a><span class="tag">1~2단계 과제 제목</span></li><li><a href="https://www.youtube.com/watch?v=R1CpEFyPtmw" target="_blank" rel="noopener"><b>Rudolph the Red Nosed Reindeer</b><span>The Countdown Kids · 가사 영상</span></a><span class="tag">4단계 과제곡</span></li><li><a href="https://www.youtube.com/watch?v=PA1ybiWcRTY" target="_blank" rel="noopener"><b>Santa Claus Is Coming to Town</b><span>The Countdown Kids · 가사 영상</span></a><span class="tag">5단계 과제곡</span></li><li><a href="https://www.youtube.com/watch?v=yXQViqx6GMY" target="_blank" rel="noopener"><b>All I Want for Christmas Is You</b><span>Mariah Carey · 공식 뮤직비디오</span></a><span class="tag">고학년</span></li>
+</ul>
+</div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3 class="h3">소피앤 노래 · 아이들의 꿈</h3>
+<audio controls preload="none" src="sophien-song-childrens-dream.mp3" style="width:100%;margin:8px 0 10px"></audio>
+<a class="btn" style="border-color:var(--green);color:var(--green)" href="sophien-song-childrens-dream.mp3" download="소피앤 아이들의 꿈.mp3">mp3 받기</a>
+</div>
+</section>
+
 <section id="level">
 <h2>원아워 레벨별 크리스마스 과제</h2>
 <p class="h2sub">12월 24일 날짜로 들어가 있는 <span class="eg">[크리스마스]</span> 과제입니다. 원아워 과제관리 화면에서 확인한 내용입니다.</p>
@@ -146,17 +193,25 @@ footer b i{font-style:normal;color:#FFD35A}
 </ul>
 </section>
 
-<section id="prep">
-<h2>수업 전 준비</h2>
-<p class="h2sub">수업 시작 전에 확인해 주세요.</p>
-<div class="card"><ul class="check">
-<li><b>편지지</b>를 반 인원수만큼 단면으로 인쇄합니다.</li>
-<li><b>따라 쓰기 가이드</b>를 반 인원수만큼 양면(긴 쪽 넘김)으로 인쇄합니다. 앞면은 부모님께, 뒷면은 선생님께입니다.</li>
-<li><b>학생 영어 이름</b>을 미리 확인해 둡니다. <a href="#name">이름 영어 변환기</a>를 쓰면 됩니다.</li>
-<li><b>편지 봉투</b>를 준비합니다.</li>
-<li><b>겨울방학 안내 포스터</b>를 A4로 인원수만큼 인쇄합니다. <a href="#poster">포스터 받기</a></li>
-<li>학생들 <b>원아워에 오늘 날짜 크리스마스 과제</b>가 들어 있는지 확인합니다.</li>
-</ul></div>
+<section id="check">
+<h2>선생님 체크리스트</h2>
+<p class="h2sub">끝낸 항목을 눌러 체크하세요. 체크는 이 기기에 저장됩니다. 16개를 모두 체크하면 원장님께 완료 보고를 보낼 수 있습니다.</p>
+<div class="card">
+<div class="who">
+<label>선생님 이름<input id="tname" type="text" autocomplete="off" maxlength="20" placeholder="이름"></label>
+<label>반<input id="tclass" type="text" autocomplete="off" maxlength="30" placeholder="예: 1관 3단계 4시반"></label>
+</div>
+<h3 class="h3 ckh">수업 전</h3><ul class="ck"><li><label><input type="checkbox" data-k="c1"><span><b>편지지</b>를 반 인원수만큼 단면으로 인쇄했다</span></label></li><li><label><input type="checkbox" data-k="c2"><span><b>따라 쓰기 가이드</b>를 반 인원수만큼 양면(긴 쪽 넘김)으로 인쇄했다</span></label></li><li><label><input type="checkbox" data-k="c3"><span><b>겨울방학 포스터</b>를 A4로 인원수만큼 인쇄하고, A3는 교실 복도 게시판에 붙였다</span></label></li><li><label><input type="checkbox" data-k="c4"><span><b>편지 봉투와 선물</b>을 준비했다</span></label></li><li><label><input type="checkbox" data-k="c5"><span><b>학생 영어 이름</b>을 확인했다 (<a href="#name">이름 영어 변환기</a>)</span></label></li><li><label><input type="checkbox" data-k="c6"><span>학생들 <b>원아워에 오늘 날짜 크리스마스 과제</b>가 들어 있는지 확인했다</span></label></li></ul><h3 class="h3 ckh">수업 중</h3><ul class="ck"><li><label><input type="checkbox" data-k="c7"><span>단어 시험·숙제 검사를 했다</span></label></li><li><label><input type="checkbox" data-k="c8"><span>원아워 크리스마스 과제를 하게 했다</span></label></li><li><label><input type="checkbox" data-k="c9"><span>편지쓰기를 진행했다</span></label></li><li><label><input type="checkbox" data-k="c10"><span>다 쓴 편지를 봉투에 넣어 학생이 가져가게 했다</span></label></li><li><label><input type="checkbox" data-k="c11"><span>더빙하는 모습과 편지 쓰는 모습을 <b>사진 1장, 영상 1개</b>씩 찍었다</span></label></li><li><label><input type="checkbox" data-k="c12"><span>마지막 검사 때 <b>선물과 겨울방학 포스터</b>를 나눠 줬다</span></label></li></ul><h3 class="h3 ckh">수업 후</h3><ul class="ck"><li><label><input type="checkbox" data-k="c13"><span>숙제를 안내했다 (오늘은 원아워만, 내일은 없음, 겨울방학은 원아워 매일 3개)</span></label></li><li><label><input type="checkbox" data-k="c14"><span>결석 학생을 정리해 <b>출결 직원 전체톡방</b>에 공지했다</span></label></li><li><label><input type="checkbox" data-k="c15"><span>결석자 선물에 이름을 써서 챙겨 두었다</span></label></li><li><label><input type="checkbox" data-k="c16"><span>사진과 영상을 <b>원장 개별톡</b>으로 보냈다</span></label></li></ul>
+<div class="prog">
+<div class="bar"><i id="barfill"></i></div>
+<b id="cnt">0 / 16</b>
+</div>
+<div class="cta" style="margin-top:12px">
+<button class="btn btn-g" id="send" type="button" disabled>원장님께 완료 보고 보내기</button>
+<button class="btn" id="reset" type="button" style="border-color:var(--line);color:var(--sub);background:#fff">체크 모두 지우기</button>
+</div>
+<p class="note" id="sendmsg" role="status" style="margin-top:10px">모두 체크하면 버튼이 켜집니다. 누르면 카카오톡 등 공유 창이 열리니 원장 개별톡을 골라 보내 주세요.</p>
+</div>
 </section>
 
 <section id="write">
@@ -314,6 +369,30 @@ if(g===null||s0===null){o1.textContent='한글로 입력해 주세요';o2.textCo
 o1.textContent=g;o2.textContent=g+' '+s0;
 }
 inp.addEventListener('input',run);
+})();
+</script>
+<script>
+(function(){
+var KEY='sophien-xmas-2026-check';
+var boxes=[].slice.call(document.querySelectorAll('.ck input')),tn=document.getElementById('tname'),tc=document.getElementById('tclass');
+var cnt=document.getElementById('cnt'),fill=document.getElementById('barfill'),send=document.getElementById('send'),msg=document.getElementById('sendmsg');
+var st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function done(){return boxes.filter(function(b){return b.checked}).length}
+function paint(){var d=done();cnt.textContent=d+' / '+boxes.length;fill.style.width=(d/boxes.length*100)+'%';send.disabled=d<boxes.length;}
+boxes.forEach(function(b){b.checked=!!st[b.dataset.k];b.addEventListener('change',function(){st[b.dataset.k]=b.checked;save();paint();});});
+tn.value=st.name||'';tc.value=st.cls||'';
+tn.addEventListener('input',function(){st.name=tn.value;save()});tc.addEventListener('input',function(){st.cls=tc.value;save()});
+document.getElementById('reset').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false;delete st[b.dataset.k]});save();paint();msg.textContent='체크를 모두 지웠습니다.';});
+send.addEventListener('click',function(){
+if(!tn.value.trim()){msg.textContent='선생님 이름을 먼저 적어 주세요.';tn.focus();return;}
+var t=new Date(),p=function(n){return (n<10?'0':'')+n};
+var text='[크리스마스 스페셜클래스 완료 보고]\n선생님: '+tn.value.trim()+(tc.value.trim()?'\n반: '+tc.value.trim():'')+'\n체크리스트 '+boxes.length+'개 모두 완료\n보낸 시각: '+(t.getMonth()+1)+'/'+t.getDate()+' '+p(t.getHours())+':'+p(t.getMinutes());
+function copied(){msg.textContent='보고 내용을 복사했습니다. 원장 개별톡에 붙여 넣어 보내 주세요.';}
+function fallback(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(copied,function(){msg.textContent=text;});}else{msg.textContent=text;}}
+if(navigator.share){navigator.share({text:text}).then(function(){msg.textContent='공유 창을 열었습니다. 원장 개별톡으로 보냈는지 확인해 주세요.';},function(){fallback();});}else{fallback();}
+});
+paint();
 })();
 </script>
 </body></html>
