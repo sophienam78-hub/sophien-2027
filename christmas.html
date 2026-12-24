@@ -76,6 +76,14 @@ ol.num b,ul.check b{font-weight:700}
 .shot div{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px}
 .shot span{display:block;font-size:.9rem;font-weight:700;color:var(--green)}
 .shot b{display:block;font-size:1.12rem;font-weight:900;color:var(--navy);margin-top:2px}
+.hwbox{background:#FFF4C2;border:3px solid var(--red);border-radius:18px;padding:18px 18px 20px;margin-bottom:14px}
+.hwbox .hwt{display:inline-block;background:var(--red);color:#fff;font-weight:900;border-radius:999px;padding:4px 16px;margin:0 0 12px}
+.hwgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hwgrid div{background:#fff;border-radius:14px;padding:14px 16px}
+.hwgrid span{display:block;font-weight:900;color:var(--green);font-size:1rem}
+.hwgrid b{display:block;font-size:1.35rem;font-weight:900;color:var(--navy);line-height:1.35;margin-top:2px}
+.hwgrid mark{background:#FFE14D;color:inherit;padding:0 4px;border-radius:4px}
+.shot2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .poster{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
 .poster img{flex:0 0 auto;width:220px;height:auto;border-radius:12px;border:1px solid var(--line)}
 .poster .pt{flex:999 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px}
@@ -123,7 +131,7 @@ button.btn:disabled{background:#C9C2B4;color:#fff;cursor:not-allowed}
 footer{margin-top:44px;background:var(--navy);color:#DCE4F2;padding:22px 0;font-size:.92rem}
 footer b{font-family:'Nunito',sans-serif;font-weight:900;color:#fff}
 footer b i{font-style:normal;color:#FFD35A}
-@media (max-width:720px){.flow,.grades,.rules,.dl,.out,.shot,.who{grid-template-columns:minmax(0,1fr)}.hero img{width:150px}.tb{min-width:0;font-size:.9rem}.tb th,.tb td{padding:10px 8px}.tb tbody th{white-space:normal}.thumbs img{height:180px}}
+@media (max-width:720px){.flow,.grades,.rules,.dl,.out,.shot,.who,.hwgrid{grid-template-columns:minmax(0,1fr)}.hero img{width:150px}.tb{min-width:0;font-size:.9rem}.tb th,.tb td{padding:10px 8px}.tb tbody th{white-space:normal}.thumbs img{height:180px}}
 </style>
 </head>
 <body>
@@ -143,7 +151,7 @@ footer b i{font-style:normal;color:#FFD35A}
 </div></div>
 
 <nav aria-label="매뉴얼 목차"><div class="wrap">
-<a href="#flow">수업 순서</a><a href="#check">체크리스트</a><a href="#carol">캐롤·소피앤 노래</a><a href="#level">레벨별 원아워 과제</a><a href="#write">편지쓰기 진행</a><a href="#grade">학년별 조정</a><a href="#battle">클래스카드 배틀</a><a href="#middle">중등부</a><a href="#name">이름 영어 변환기</a><a href="#photo">사진·영상</a><a href="#extra">OX퀴즈</a><a href="#gift">선물·결석 학생</a><a href="#hw">숙제·방학</a><a href="#poster">방학 포스터</a><a href="#files">자료 다운로드</a>
+<a href="#flow">수업 순서</a><a href="#check">체크리스트</a><a href="#carol">캐롤·소피앤 노래</a><a href="#level">레벨별 원아워 과제</a><a href="#write">편지쓰기 진행</a><a href="#grade">학년별 조정</a><a href="#battle">클래스카드 배틀</a><a href="#middle">중등부</a><a href="#name">이름 영어 변환기</a><a href="#photo">사진·영상</a><a href="#gift">선물·결석 학생</a><a href="#hw">숙제·방학</a><a href="#poster">방학 포스터</a><a href="#files">자료 다운로드</a>
 </div></nav>
 
 <main class="wrap">
@@ -155,7 +163,6 @@ footer b i{font-style:normal;color:#FFD35A}
 <ul class="notes">
 <li>원아워 과제는 1~8단계에 오늘 날짜로 들어가 있습니다. 4단계와 5단계는 과제가 두 개이니 <b>영상 시청이 있는 과제부터</b> 하게 합니다.</li>
 <li>원아워는 반 상황에 따라 20~25분 안에서 조정합니다.</li>
-<li>OX퀴즈는 <b>일찍 끝난 반에서만</b> 씁니다.</li>
 <li>중등부(7·8단계)도 같은 순서입니다. 원아워 과제와 카드 쓰기 방법은 <a href="#middle">중등부</a>에 따로 있습니다.</li>
 </ul>
 </section>
@@ -203,7 +210,7 @@ footer b i{font-style:normal;color:#FFD35A}
 <label>반<input id="tclass" type="text" autocomplete="off" maxlength="30" placeholder="예: 1관 3단계 4시반"></label>
 <label>편지쓰기 · 클래스카드 배틀 (둘 중 선택)<select id="tact"><option value="편지쓰기">편지쓰기</option><option value="클래스카드 배틀">클래스카드 배틀</option></select></label>
 </div>
-<h3 class="h3 ckh">수업 전</h3><ul class="ck"><li><label><input type="checkbox" data-k="c1"><span><b>편지지</b>를 반 인원수만큼 단면으로 인쇄했다</span></label></li><li><label><input type="checkbox" data-k="c2"><span><b>따라 쓰기 가이드</b>를 반 인원수만큼 양면(긴 쪽 넘김)으로 인쇄했다</span></label></li><li><label><input type="checkbox" data-k="c3"><span><b>겨울방학 포스터</b>를 A4로 인원수만큼 인쇄하고, A3는 교실 복도 게시판에 붙였다</span></label></li><li><label><input type="checkbox" data-k="c4"><span><b>편지 봉투와 선물</b>을 준비했다</span></label></li><li><label><input type="checkbox" data-k="c5"><span><b>학생 영어 이름</b>을 확인했다 (<a href="#name">이름 영어 변환기</a>)</span></label></li><li><label><input type="checkbox" data-k="c6"><span>학생들 <b>원아워에 오늘 날짜 크리스마스 과제</b>가 들어 있는지 확인했다</span></label></li></ul><h3 class="h3 ckh">수업 중</h3><ul class="ck"><li><label><input type="checkbox" data-k="c7"><span>단어 시험·숙제 검사를 했다</span></label></li><li><label><input type="checkbox" data-k="c8"><span>원아워 크리스마스 과제를 하게 했다</span></label></li><li><label><input type="checkbox" data-k="c9"><span><b>편지쓰기 또는 클래스카드 배틀</b>을 진행했다</span></label></li><li><label><input type="checkbox" data-k="c10"><span>다 쓴 편지를 봉투에 넣어 학생이 가져가게 했다</span></label></li><li><label><input type="checkbox" data-k="c11"><span>더빙하는 모습과 편지 쓰는 모습(배틀 반은 배틀하는 모습)을 <b>사진 1장, 영상 1개</b>씩 찍었다</span></label></li><li><label><input type="checkbox" data-k="c12"><span>마지막 검사 때 <b>선물과 겨울방학 포스터</b>를 나눠 줬다</span></label></li></ul><h3 class="h3 ckh">수업 후</h3><ul class="ck"><li><label><input type="checkbox" data-k="c13"><span>숙제를 안내했다 (오늘은 원아워만, 내일은 없음, 겨울방학은 원아워 매일 3개)</span></label></li><li><label><input type="checkbox" data-k="c14"><span>결석 학생을 정리해 <b>출결 직원 전체톡방</b>에 공지했다</span></label></li><li><label><input type="checkbox" data-k="c15"><span>결석자 선물에 이름을 써서 챙겨 두었다</span></label></li><li><label><input type="checkbox" data-k="c16"><span>사진과 영상을 <b>원장 개별톡</b>으로 보냈다</span></label></li></ul>
+<h3 class="h3 ckh">수업 전</h3><ul class="ck"><li><label><input type="checkbox" data-k="c1"><span><b>편지지</b>를 반 인원수만큼 단면으로 인쇄했다</span></label></li><li><label><input type="checkbox" data-k="c2"><span><b>따라 쓰기 가이드</b>를 반 인원수만큼 양면(긴 쪽 넘김)으로 인쇄했다</span></label></li><li><label><input type="checkbox" data-k="c3"><span><b>겨울방학 포스터</b>를 A4로 인원수만큼 인쇄하고, A3는 교실 복도 게시판에 붙였다</span></label></li><li><label><input type="checkbox" data-k="c4"><span><b>편지 봉투와 선물</b>을 준비했다</span></label></li><li><label><input type="checkbox" data-k="c5"><span><b>학생 영어 이름</b>을 확인했다 (<a href="#name">이름 영어 변환기</a>)</span></label></li><li><label><input type="checkbox" data-k="c6"><span>학생들 <b>원아워에 오늘 날짜 크리스마스 과제</b>가 들어 있는지 확인했다</span></label></li></ul><h3 class="h3 ckh">수업 중</h3><ul class="ck"><li><label><input type="checkbox" data-k="c7"><span>단어 시험·숙제 검사를 했다</span></label></li><li><label><input type="checkbox" data-k="c8"><span>원아워 크리스마스 과제를 하게 했다</span></label></li><li><label><input type="checkbox" data-k="c9"><span><b>편지쓰기 또는 클래스카드 배틀</b>을 진행했다</span></label></li><li><label><input type="checkbox" data-k="c10"><span>다 쓴 편지를 봉투에 넣어 학생이 가져가게 했다</span></label></li><li><label><input type="checkbox" data-k="c11"><span>더빙하는 모습과 편지 쓰는 모습(배틀 반은 배틀하는 모습)을 <b>사진 1장, 영상 1개</b>씩 찍었다</span></label></li><li><label><input type="checkbox" data-k="c12"><span>마지막 검사 때 <b>선물과 겨울방학 포스터</b>를 나눠 줬다</span></label></li></ul><h3 class="h3 ckh">수업 후</h3><ul class="ck"><li><label><input type="checkbox" data-k="c13"><span><b>숙제</b>를 안내했다 (오늘 초등부는 원아워, 중등부는 지면 숙제 6쪽과 원아워 / 내일은 없음 / 겨울방학은 원아워 매일 3개)</span></label></li><li><label><input type="checkbox" data-k="c14"><span>결석 학생을 정리해 <b>출결 직원 전체톡방</b>에 공지했다</span></label></li><li><label><input type="checkbox" data-k="c15"><span>결석자 선물에 이름을 써서 챙겨 두었다</span></label></li><li><label><input type="checkbox" data-k="c16"><span>사진과 영상을 <b>원장 개별톡</b>으로 보냈다</span></label></li></ul>
 <div class="prog">
 <div class="bar"><i id="barfill"></i></div>
 <b id="cnt">0 / 16</b>
@@ -315,18 +322,6 @@ footer b i{font-style:normal;color:#FFD35A}
 </div>
 </section>
 
-<section id="extra">
-<h2>일찍 끝난 반 · OX퀴즈</h2>
-<p class="h2sub">시간이 남는 반에서만 씁니다.</p>
-<div class="card">
-<h3 class="h3">OX퀴즈 한글버전 (선생님용)</h3>
-<p class="note" style="margin-bottom:12px">선생님이 문제를 읽으면 학생은 손으로 O 또는 X를 만듭니다. 맞힌 개수가 가장 많은 학생이 우승입니다. 초1~2는 1~10번만 해도 충분합니다.</p>
-<details><summary>OX퀴즈 15문제 펼치기</summary>
-<div class="tw"><table class="tb"><thead><tr><th scope="col">번호</th><th scope="col">문제</th><th scope="col">정답</th><th scope="col">설명</th></tr></thead><tbody><tr><th scope="row">1</th><td>크리스마스는 12월 25일이다.</td><td><b class="ox o">O</b></td><td></td></tr><tr><th scope="row">2</th><td>산타의 썰매는 말이 끈다.</td><td><b class="ox x">X</b></td><td>순록이 끕니다.</td></tr><tr><th scope="row">3</th><td>루돌프의 코는 빨간색이다.</td><td><b class="ox o">O</b></td><td></td></tr><tr><th scope="row">4</th><td>“Merry Christmas”는 "새해 복 많이 받으세요"라는 뜻이다.</td><td><b class="ox x">X</b></td><td>"즐거운 크리스마스 보내세요"입니다.</td></tr><tr><th scope="row">5</th><td>선물은 영어로 gift 또는 present라고 한다.</td><td><b class="ox o">O</b></td><td></td></tr><tr><th scope="row">6</th><td>눈사람은 영어로 snowman이다.</td><td><b class="ox o">O</b></td><td></td></tr><tr><th scope="row">7</th><td>크리스마스트리 꼭대기에는 보통 달을 단다.</td><td><b class="ox x">X</b></td><td>별을 답니다.</td></tr><tr><th scope="row">8</th><td>크리스마스이브는 12월 24일이다.</td><td><b class="ox o">O</b></td><td></td></tr><tr><th scope="row">9</th><td>호주의 크리스마스는 겨울이다.</td><td><b class="ox x">X</b></td><td>호주는 12월이 여름입니다.</td></tr><tr><th scope="row">10</th><td>‘Jingle Bells’의 bell은 '종'이라는 뜻이다.</td><td><b class="ox o">O</b></td><td></td></tr><tr><th scope="row">11</th><td>산타는 "하하하" 하고 웃는다.</td><td><b class="ox x">X</b></td><td>“Ho ho ho(호호호)”입니다.</td></tr><tr><th scope="row">12</th><td>reindeer는 '순록'이라는 뜻이다.</td><td><b class="ox o">O</b></td><td></td></tr><tr><th scope="row">13</th><td>크리스마스 양말은 영어로 stocking이다.</td><td><b class="ox o">O</b></td><td></td></tr><tr><th scope="row">14</th><td>12월은 영어로 November이다.</td><td><b class="ox x">X</b></td><td>December입니다.</td></tr><tr><th scope="row">15</th><td>이야기 속 산타는 굴뚝으로 들어온다.</td><td><b class="ox o">O</b></td><td></td></tr></tbody></table></div>
-</details>
-</div>
-</section>
-
 <section id="gift">
 <h2>선물 증정 · 결석 학생</h2>
 <p class="h2sub">수업을 마칠 때와 마친 뒤에 할 일입니다.</p>
@@ -341,8 +336,14 @@ footer b i{font-style:normal;color:#FFD35A}
 <section id="hw">
 <h2>숙제 · 겨울방학 안내</h2>
 <p class="h2sub">학생에게 꼭 전달해 주세요.</p>
-<div class="shot">
-<div><span>오늘 (12/24)</span><b>숙제는 원아워만</b></div>
+<div class="hwbox">
+<p class="hwt">오늘 (12/24) 숙제</p>
+<div class="hwgrid">
+<div><span>초등부</span><b><mark>원아워 과제</mark></b></div>
+<div><span>중등부</span><b><mark>지면 숙제 6쪽</mark> + <mark>원아워 과제</mark></b></div>
+</div>
+</div>
+<div class="shot shot2">
 <div><span>내일 (12/25 크리스마스)</span><b>숙제 없음</b></div>
 <div><span>겨울방학 12/28(월)~12/31(목)</span><b>원아워 과제 매일 3개씩</b></div>
 </div>
